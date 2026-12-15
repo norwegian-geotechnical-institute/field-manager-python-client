@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -12,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
@@ -73,7 +74,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -86,7 +87,7 @@ def sync_detailed(
     location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -112,7 +113,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -125,7 +126,7 @@ def sync(
     location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -146,7 +147,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -159,7 +160,7 @@ async def asyncio_detailed(
     location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -183,7 +184,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -196,7 +197,7 @@ async def asyncio(
     location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 

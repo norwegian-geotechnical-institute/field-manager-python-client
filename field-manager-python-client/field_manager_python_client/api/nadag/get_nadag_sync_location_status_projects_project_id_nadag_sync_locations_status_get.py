@@ -1,22 +1,24 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
+from ...models.nadag_sync_location_status import NadagSyncLocationStatus
 from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/projects/{project_id}/token".format(
+        "url": "/projects/{project_id}/nadag_sync/locations/status".format(
             project_id=quote(str(project_id), safe=""),
         ),
     }
@@ -26,9 +28,10 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | HTTPValidationError | None:
+) -> HTTPValidationError | NadagSyncLocationStatus | None:
     if response.status_code == 200:
-        response_200 = response.json()
+        response_200 = NadagSyncLocationStatus.from_dict(response.json())
+
         return response_200
 
     if response.status_code == 422:
@@ -44,7 +47,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | HTTPValidationError]:
+) -> Response[HTTPValidationError | NadagSyncLocationStatus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,23 +57,23 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[Any | HTTPValidationError]:
-    """Project Token
+) -> Response[HTTPValidationError | NadagSyncLocationStatus]:
+    """Get Nadag Sync Location Status
 
-     Get a token for the project_id to use for file downloads within the project
+     Get NADAG location blockers and location and method counts for a project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | HTTPValidationError]
+        Response[HTTPValidationError | NadagSyncLocationStatus]
     """
 
     kwargs = _get_kwargs(
@@ -85,23 +88,23 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Any | HTTPValidationError | None:
-    """Project Token
+) -> HTTPValidationError | NadagSyncLocationStatus | None:
+    """Get Nadag Sync Location Status
 
-     Get a token for the project_id to use for file downloads within the project
+     Get NADAG location blockers and location and method counts for a project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | HTTPValidationError
+        HTTPValidationError | NadagSyncLocationStatus
     """
 
     return sync_detailed(
@@ -111,23 +114,23 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[Any | HTTPValidationError]:
-    """Project Token
+) -> Response[HTTPValidationError | NadagSyncLocationStatus]:
+    """Get Nadag Sync Location Status
 
-     Get a token for the project_id to use for file downloads within the project
+     Get NADAG location blockers and location and method counts for a project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | HTTPValidationError]
+        Response[HTTPValidationError | NadagSyncLocationStatus]
     """
 
     kwargs = _get_kwargs(
@@ -140,23 +143,23 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Any | HTTPValidationError | None:
-    """Project Token
+) -> HTTPValidationError | NadagSyncLocationStatus | None:
+    """Get Nadag Sync Location Status
 
-     Get a token for the project_id to use for file downloads within the project
+     Get NADAG location blockers and location and method counts for a project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | HTTPValidationError
+        HTTPValidationError | NadagSyncLocationStatus
     """
 
     return (

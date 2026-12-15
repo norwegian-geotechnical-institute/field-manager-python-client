@@ -13,7 +13,7 @@ from ..models.sync_status import SyncStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.nadag_sync_status_counts import NadagSyncStatusCounts
+    from ..models.nadag_sync_blocker import NadagSyncBlocker
 
 
 T = TypeVar("T", bound="NadagSyncStatus")
@@ -26,9 +26,7 @@ class NadagSyncStatus:
         project_id (UUID):
         status (NadagSyncOverviewStatus):
         required_to_sync (bool):
-        active_sync (bool):
-        has_blockers (bool):
-        counts (NadagSyncStatusCounts):
+        blockers (list[NadagSyncBlocker] | Unset):
         last_successful_sync_at (datetime.datetime | None | Unset):
         latest_sync_status (None | SyncStatus | Unset):
     """
@@ -36,9 +34,7 @@ class NadagSyncStatus:
     project_id: UUID
     status: NadagSyncOverviewStatus
     required_to_sync: bool
-    active_sync: bool
-    has_blockers: bool
-    counts: NadagSyncStatusCounts
+    blockers: list[NadagSyncBlocker] | Unset = UNSET
     last_successful_sync_at: datetime.datetime | None | Unset = UNSET
     latest_sync_status: None | SyncStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -50,11 +46,12 @@ class NadagSyncStatus:
 
         required_to_sync = self.required_to_sync
 
-        active_sync = self.active_sync
-
-        has_blockers = self.has_blockers
-
-        counts = self.counts.to_dict()
+        blockers: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.blockers, Unset):
+            blockers = []
+            for blockers_item_data in self.blockers:
+                blockers_item = blockers_item_data.to_dict()
+                blockers.append(blockers_item)
 
         last_successful_sync_at: None | str | Unset
         if isinstance(self.last_successful_sync_at, Unset):
@@ -79,11 +76,10 @@ class NadagSyncStatus:
                 "project_id": project_id,
                 "status": status,
                 "required_to_sync": required_to_sync,
-                "active_sync": active_sync,
-                "has_blockers": has_blockers,
-                "counts": counts,
             }
         )
+        if blockers is not UNSET:
+            field_dict["blockers"] = blockers
         if last_successful_sync_at is not UNSET:
             field_dict["last_successful_sync_at"] = last_successful_sync_at
         if latest_sync_status is not UNSET:
@@ -93,7 +89,7 @@ class NadagSyncStatus:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.nadag_sync_status_counts import NadagSyncStatusCounts
+        from ..models.nadag_sync_blocker import NadagSyncBlocker
 
         d = dict(src_dict)
         project_id = UUID(d.pop("project_id"))
@@ -102,11 +98,14 @@ class NadagSyncStatus:
 
         required_to_sync = d.pop("required_to_sync")
 
-        active_sync = d.pop("active_sync")
+        _blockers = d.pop("blockers", UNSET)
+        blockers: list[NadagSyncBlocker] | Unset = UNSET
+        if _blockers is not UNSET:
+            blockers = []
+            for blockers_item_data in _blockers:
+                blockers_item = NadagSyncBlocker.from_dict(blockers_item_data)
 
-        has_blockers = d.pop("has_blockers")
-
-        counts = NadagSyncStatusCounts.from_dict(d.pop("counts"))
+                blockers.append(blockers_item)
 
         def _parse_last_successful_sync_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -146,9 +145,7 @@ class NadagSyncStatus:
             project_id=project_id,
             status=status,
             required_to_sync=required_to_sync,
-            active_sync=active_sync,
-            has_blockers=has_blockers,
-            counts=counts,
+            blockers=blockers,
             last_successful_sync_at=last_successful_sync_at,
             latest_sync_status=latest_sync_status,
         )

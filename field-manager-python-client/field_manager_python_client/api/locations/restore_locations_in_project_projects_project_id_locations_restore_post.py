@@ -8,28 +8,28 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...models.save_layer_interpretation_request import SaveLayerInterpretationRequest
-from ...models.save_layer_interpretation_response import SaveLayerInterpretationResponse
+from ...models.location import Location
 from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
     *,
-    body: SaveLayerInterpretationRequest,
+    body: list[UUID],
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
-        "method": "put",
-        "url": "/projects/{project_id}/locations/{location_id}/layer-interpretation".format(
+        "method": "post",
+        "url": "/projects/{project_id}/locations/restore".format(
             project_id=quote(str(project_id), safe=""),
-            location_id=quote(str(location_id), safe=""),
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
+    _kwargs["json"] = []
+    for body_item_data in body:
+        body_item = str(body_item_data)
+        _kwargs["json"].append(body_item)
 
     headers["Content-Type"] = "application/json"
 
@@ -39,9 +39,14 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | SaveLayerInterpretationResponse | None:
+) -> HTTPValidationError | list[Location] | None:
     if response.status_code == 200:
-        response_200 = SaveLayerInterpretationResponse.from_dict(response.json())
+        response_200 = []
+        _response_200 = response.json()
+        for response_200_item_data in _response_200:
+            response_200_item = Location.from_dict(response_200_item_data)
+
+            response_200.append(response_200_item)
 
         return response_200
 
@@ -58,7 +63,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | SaveLayerInterpretationResponse]:
+) -> Response[HTTPValidationError | list[Location]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,33 +73,35 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-    body: SaveLayerInterpretationRequest,
-) -> Response[HTTPValidationError | SaveLayerInterpretationResponse]:
-    """Save Layer Interpretation
+    body: list[UUID],
+) -> Response[HTTPValidationError | list[Location]]:
+    """Restore Locations In Project
 
-     Save layer interpretation for a location.
-    Replaces all existing intervals.
+     Restore multiple soft deleted locations in a project.
+
+    All or nothing: if any location can't be restored, none are.
+    Locations with active samples can't be restored yet (501), and a location can't be restored if an
+    active location
+    in the project already has the same name (409).
+    Locations that aren't deleted are returned unchanged.
 
     Args:
-        project_id (str):
-        location_id (UUID):
-        body (SaveLayerInterpretationRequest): Request schema for saving layer interpretation.
+        project_id (UUID):
+        body (list[UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | SaveLayerInterpretationResponse]
+        Response[HTTPValidationError | list[Location]]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        location_id=location_id,
         body=body,
     )
 
@@ -106,66 +113,70 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-    body: SaveLayerInterpretationRequest,
-) -> HTTPValidationError | SaveLayerInterpretationResponse | None:
-    """Save Layer Interpretation
+    body: list[UUID],
+) -> HTTPValidationError | list[Location] | None:
+    """Restore Locations In Project
 
-     Save layer interpretation for a location.
-    Replaces all existing intervals.
+     Restore multiple soft deleted locations in a project.
+
+    All or nothing: if any location can't be restored, none are.
+    Locations with active samples can't be restored yet (501), and a location can't be restored if an
+    active location
+    in the project already has the same name (409).
+    Locations that aren't deleted are returned unchanged.
 
     Args:
-        project_id (str):
-        location_id (UUID):
-        body (SaveLayerInterpretationRequest): Request schema for saving layer interpretation.
+        project_id (UUID):
+        body (list[UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | SaveLayerInterpretationResponse
+        HTTPValidationError | list[Location]
     """
 
     return sync_detailed(
         project_id=project_id,
-        location_id=location_id,
         client=client,
         body=body,
     ).parsed
 
 
 async def asyncio_detailed(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-    body: SaveLayerInterpretationRequest,
-) -> Response[HTTPValidationError | SaveLayerInterpretationResponse]:
-    """Save Layer Interpretation
+    body: list[UUID],
+) -> Response[HTTPValidationError | list[Location]]:
+    """Restore Locations In Project
 
-     Save layer interpretation for a location.
-    Replaces all existing intervals.
+     Restore multiple soft deleted locations in a project.
+
+    All or nothing: if any location can't be restored, none are.
+    Locations with active samples can't be restored yet (501), and a location can't be restored if an
+    active location
+    in the project already has the same name (409).
+    Locations that aren't deleted are returned unchanged.
 
     Args:
-        project_id (str):
-        location_id (UUID):
-        body (SaveLayerInterpretationRequest): Request schema for saving layer interpretation.
+        project_id (UUID):
+        body (list[UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | SaveLayerInterpretationResponse]
+        Response[HTTPValidationError | list[Location]]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        location_id=location_id,
         body=body,
     )
 
@@ -175,34 +186,36 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
-    body: SaveLayerInterpretationRequest,
-) -> HTTPValidationError | SaveLayerInterpretationResponse | None:
-    """Save Layer Interpretation
+    body: list[UUID],
+) -> HTTPValidationError | list[Location] | None:
+    """Restore Locations In Project
 
-     Save layer interpretation for a location.
-    Replaces all existing intervals.
+     Restore multiple soft deleted locations in a project.
+
+    All or nothing: if any location can't be restored, none are.
+    Locations with active samples can't be restored yet (501), and a location can't be restored if an
+    active location
+    in the project already has the same name (409).
+    Locations that aren't deleted are returned unchanged.
 
     Args:
-        project_id (str):
-        location_id (UUID):
-        body (SaveLayerInterpretationRequest): Request schema for saving layer interpretation.
+        project_id (UUID):
+        body (list[UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | SaveLayerInterpretationResponse
+        HTTPValidationError | list[Location]
     """
 
     return (
         await asyncio_detailed(
             project_id=project_id,
-            location_id=location_id,
             client=client,
             body=body,
         )

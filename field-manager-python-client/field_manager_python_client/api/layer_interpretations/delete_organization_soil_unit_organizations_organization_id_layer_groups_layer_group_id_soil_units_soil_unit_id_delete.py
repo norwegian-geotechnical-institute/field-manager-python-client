@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
 ) -> dict[str, Any]:
@@ -59,7 +59,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -70,7 +70,7 @@ def sync_detailed(
      Delete a soil unit from an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
 
@@ -96,7 +96,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -107,7 +107,7 @@ def sync(
      Delete a soil unit from an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
 
@@ -128,7 +128,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -139,7 +139,7 @@ async def asyncio_detailed(
      Delete a soil unit from an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
 
@@ -163,7 +163,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -174,7 +174,7 @@ async def asyncio(
      Delete a soil unit from an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
 

@@ -17,30 +17,34 @@ T = TypeVar("T", bound="PizeometerUnits")
 class PizeometerUnits:
     """
     Attributes:
-        type_ (PiezometerType | Unset): (
-            ELECTRIC = Piezometer Electric,
-            HYDRAULIC = Piezometer Hydraulic,
-            STANDPIPE = Piezometer Standpipe,
-            )
-        transformation (TransformationType | Unset): Piezometer Transformation Types
+        type_ (None | PiezometerType | Unset):
+        transformation (None | TransformationType | Unset):
         units (list[None | str] | Unset):
         default_unit (None | str | Unset):
     """
 
-    type_: PiezometerType | Unset = UNSET
-    transformation: TransformationType | Unset = UNSET
+    type_: None | PiezometerType | Unset = UNSET
+    transformation: None | TransformationType | Unset = UNSET
     units: list[None | str] | Unset = UNSET
     default_unit: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        type_: str | Unset = UNSET
-        if not isinstance(self.type_, Unset):
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        elif isinstance(self.type_, PiezometerType):
             type_ = self.type_.value
+        else:
+            type_ = self.type_
 
-        transformation: str | Unset = UNSET
-        if not isinstance(self.transformation, Unset):
+        transformation: None | str | Unset
+        if isinstance(self.transformation, Unset):
+            transformation = UNSET
+        elif isinstance(self.transformation, TransformationType):
             transformation = self.transformation.value
+        else:
+            transformation = self.transformation
 
         units: list[None | str] | Unset = UNSET
         if not isinstance(self.units, Unset):
@@ -73,19 +77,40 @@ class PizeometerUnits:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _type_ = d.pop("type", UNSET)
-        type_: PiezometerType | Unset
-        if isinstance(_type_, Unset):
-            type_ = UNSET
-        else:
-            type_ = PiezometerType(_type_)
 
-        _transformation = d.pop("transformation", UNSET)
-        transformation: TransformationType | Unset
-        if isinstance(_transformation, Unset):
-            transformation = UNSET
-        else:
-            transformation = TransformationType(_transformation)
+        def _parse_type_(data: object) -> None | PiezometerType | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                type_type_0 = PiezometerType(data)
+
+                return type_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PiezometerType | Unset, data)
+
+        type_ = _parse_type_(d.pop("type", UNSET))
+
+        def _parse_transformation(data: object) -> None | TransformationType | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                transformation_type_0 = TransformationType(data)
+
+                return transformation_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransformationType | Unset, data)
+
+        transformation = _parse_transformation(d.pop("transformation", UNSET))
 
         _units = d.pop("units", UNSET)
         units: list[None | str] | Unset = UNSET

@@ -68,7 +68,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     body: list[
@@ -536,7 +536,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -608,7 +608,7 @@ def sync_detailed(
      Add multiple methods to one location in a single request.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate |
             MethodDPCreate | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate |
@@ -639,7 +639,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -712,7 +712,7 @@ def sync(
      Add multiple methods to one location in a single request.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate |
             MethodDPCreate | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate |
@@ -738,7 +738,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -810,7 +810,7 @@ async def asyncio_detailed(
      Add multiple methods to one location in a single request.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate |
             MethodDPCreate | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate |
@@ -839,7 +839,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -912,7 +912,7 @@ async def asyncio(
      Add multiple methods to one location in a single request.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate |
             MethodDPCreate | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate |

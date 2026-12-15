@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -16,7 +17,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: BodyUploadFileToProjectProjectsProjectIdUploadPost,
     file_type: FileType | None | Unset = UNSET,
@@ -94,7 +95,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToProjectProjectsProjectIdUploadPost,
@@ -116,7 +117,7 @@ def sync_detailed(
     containing shape (.shp) files.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_type (FileType | None | Unset):
         layer_file (bool | Unset):  Default: False.
         srid (None | str | Unset):
@@ -146,7 +147,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToProjectProjectsProjectIdUploadPost,
@@ -168,7 +169,7 @@ def sync(
     containing shape (.shp) files.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_type (FileType | None | Unset):
         layer_file (bool | Unset):  Default: False.
         srid (None | str | Unset):
@@ -193,7 +194,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToProjectProjectsProjectIdUploadPost,
@@ -215,7 +216,7 @@ async def asyncio_detailed(
     containing shape (.shp) files.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_type (FileType | None | Unset):
         layer_file (bool | Unset):  Default: False.
         srid (None | str | Unset):
@@ -243,7 +244,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToProjectProjectsProjectIdUploadPost,
@@ -265,7 +266,7 @@ async def asyncio(
     containing shape (.shp) files.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_type (FileType | None | Unset):
         layer_file (bool | Unset):  Default: False.
         srid (None | str | Unset):

@@ -14,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -70,7 +70,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -82,7 +82,7 @@ def sync_detailed(
      Patch a soil unit in a layer group.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
         body (SoilUnitPatch):
@@ -110,7 +110,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -122,7 +122,7 @@ def sync(
      Patch a soil unit in a layer group.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
         body (SoilUnitPatch):
@@ -145,7 +145,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -157,7 +157,7 @@ async def asyncio_detailed(
      Patch a soil unit in a layer group.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
         body (SoilUnitPatch):
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     soil_unit_id: UUID,
     *,
@@ -195,7 +195,7 @@ async def asyncio(
      Patch a soil unit in a layer group.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
         soil_unit_id (UUID):
         body (SoilUnitPatch):

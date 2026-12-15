@@ -41,7 +41,8 @@ jobs:
       - name: 📦 Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install openapi-python-client yq
+          # Pinned: 0.29.1+ broke generation (nightly job failed from 2026-09-03). Bump deliberately.
+          pip install "openapi-python-client==0.29.0" yq
           sudo apt-get update && sudo apt-get install -y jq
           echo "Recording openapi-python-client version..." >> logs/log
           openapi-python-client --version >> logs/log 2>&1
@@ -107,6 +108,11 @@ jobs:
             --custom-template-path=templates \
             --config config.yaml >> logs/log 2>&1
           cat logs/log
+          # --overwrite deletes the package folder; restore the hand-written files.
+          git checkout HEAD -- \
+            field-manager-python-client/field_manager_python_client/auth.py \
+            field-manager-python-client/tests \
+            field-manager-python-client/poetry.lock
 
       # Step 11: Check for Changes
       - name: 👀 Check for Changes

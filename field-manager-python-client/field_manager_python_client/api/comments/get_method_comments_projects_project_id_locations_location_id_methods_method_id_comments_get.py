@@ -13,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
 ) -> dict[str, Any]:
@@ -66,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -77,7 +77,7 @@ def sync_detailed(
      Get all method comments, along with associated likes, on a given method
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
 
@@ -103,7 +103,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -114,7 +114,7 @@ def sync(
      Get all method comments, along with associated likes, on a given method
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
 
@@ -135,7 +135,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -146,7 +146,7 @@ async def asyncio_detailed(
      Get all method comments, along with associated likes, on a given method
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
 
@@ -170,7 +170,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -181,7 +181,7 @@ async def asyncio(
      Get all method comments, along with associated likes, on a given method
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
 

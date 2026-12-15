@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -12,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
@@ -56,7 +57,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | ProjectInfo]:
@@ -67,7 +68,7 @@ def sync_detailed(
     Only app admins and users with effective admin access to the project can do this.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +90,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | ProjectInfo | None:
@@ -100,7 +101,7 @@ def sync(
     Only app admins and users with effective admin access to the project can do this.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,7 +118,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | ProjectInfo]:
@@ -128,7 +129,7 @@ async def asyncio_detailed(
     Only app admins and users with effective admin access to the project can do this.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -148,7 +149,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | ProjectInfo | None:
@@ -159,7 +160,7 @@ async def asyncio(
     Only app admins and users with effective admin access to the project can do this.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

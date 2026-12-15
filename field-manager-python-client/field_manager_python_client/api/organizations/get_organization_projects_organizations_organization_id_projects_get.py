@@ -1,18 +1,19 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...models.project import Project
+from ...models.project_last_updated import ProjectLastUpdated
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     *,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
@@ -39,12 +40,12 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | list[Project] | None:
+) -> HTTPValidationError | list[ProjectLastUpdated] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = Project.from_dict(response_200_item_data)
+            response_200_item = ProjectLastUpdated.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -63,7 +64,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | list[Project]]:
+) -> Response[HTTPValidationError | list[ProjectLastUpdated]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,18 +74,18 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
-) -> Response[HTTPValidationError | list[Project]]:
+) -> Response[HTTPValidationError | list[ProjectLastUpdated]]:
     """Get Organization Projects
 
      Retrieve all projects in organization with organization_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -93,7 +94,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | list[Project]]
+        Response[HTTPValidationError | list[ProjectLastUpdated]]
     """
 
     kwargs = _get_kwargs(
@@ -110,18 +111,18 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
-) -> HTTPValidationError | list[Project] | None:
+) -> HTTPValidationError | list[ProjectLastUpdated] | None:
     """Get Organization Projects
 
      Retrieve all projects in organization with organization_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -130,7 +131,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | list[Project]
+        HTTPValidationError | list[ProjectLastUpdated]
     """
 
     return sync_detailed(
@@ -142,18 +143,18 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
-) -> Response[HTTPValidationError | list[Project]]:
+) -> Response[HTTPValidationError | list[ProjectLastUpdated]]:
     """Get Organization Projects
 
      Retrieve all projects in organization with organization_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -162,7 +163,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | list[Project]]
+        Response[HTTPValidationError | list[ProjectLastUpdated]]
     """
 
     kwargs = _get_kwargs(
@@ -177,18 +178,18 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
-) -> HTTPValidationError | list[Project] | None:
+) -> HTTPValidationError | list[ProjectLastUpdated] | None:
     """Get Organization Projects
 
      Retrieve all projects in organization with organization_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
 
@@ -197,7 +198,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | list[Project]
+        HTTPValidationError | list[ProjectLastUpdated]
     """
 
     return (

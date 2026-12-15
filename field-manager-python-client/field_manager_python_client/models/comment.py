@@ -31,6 +31,7 @@ class Comment:
         comment_id (UUID):
         location_id (None | UUID):
         method_id (None | UUID):
+        comment_thread_id (None | Unset | UUID):
         likes (list[Like] | Unset):
     """
 
@@ -44,6 +45,7 @@ class Comment:
     comment_id: UUID
     location_id: None | UUID
     method_id: None | UUID
+    comment_thread_id: None | Unset | UUID = UNSET
     likes: list[Like] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -76,6 +78,14 @@ class Comment:
         else:
             method_id = self.method_id
 
+        comment_thread_id: None | str | Unset
+        if isinstance(self.comment_thread_id, Unset):
+            comment_thread_id = UNSET
+        elif isinstance(self.comment_thread_id, UUID):
+            comment_thread_id = str(self.comment_thread_id)
+        else:
+            comment_thread_id = self.comment_thread_id
+
         likes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.likes, Unset):
             likes = []
@@ -99,6 +109,8 @@ class Comment:
                 "method_id": method_id,
             }
         )
+        if comment_thread_id is not UNSET:
+            field_dict["comment_thread_id"] = comment_thread_id
         if likes is not UNSET:
             field_dict["likes"] = likes
 
@@ -155,6 +167,23 @@ class Comment:
 
         method_id = _parse_method_id(d.pop("method_id"))
 
+        def _parse_comment_thread_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                comment_thread_id_type_0 = UUID(data)
+
+                return comment_thread_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        comment_thread_id = _parse_comment_thread_id(d.pop("comment_thread_id", UNSET))
+
         _likes = d.pop("likes", UNSET)
         likes: list[Like] | Unset = UNSET
         if _likes is not UNSET:
@@ -175,6 +204,7 @@ class Comment:
             comment_id=comment_id,
             location_id=location_id,
             method_id=method_id,
+            comment_thread_id=comment_thread_id,
             likes=likes,
         )
 

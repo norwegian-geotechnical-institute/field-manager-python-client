@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -12,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
@@ -61,7 +62,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | list[LinkedProjectInfo]]:
@@ -70,7 +71,7 @@ def sync_detailed(
      Get all linked projects in a project by project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -92,7 +93,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | list[LinkedProjectInfo] | None:
@@ -101,7 +102,7 @@ def sync(
      Get all linked projects in a project by project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,7 +119,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | list[LinkedProjectInfo]]:
@@ -127,7 +128,7 @@ async def asyncio_detailed(
      Get all linked projects in a project by project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -147,7 +148,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | list[LinkedProjectInfo] | None:
@@ -156,7 +157,7 @@ async def asyncio(
      Get all linked projects in a project by project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

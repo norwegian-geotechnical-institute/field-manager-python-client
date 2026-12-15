@@ -34,14 +34,14 @@ print(f"Project: {project_info.name}")
 
 ## 🔐 Authentication Options
 
-### 1. Device Code Authentication (Recommended for scripting)
+### 1. Device Code Authentication (Recommended)
 ```python
 from {{ package_name }} import authenticate_with_device_code
 
 client = authenticate_with_device_code(environment="prod")
 ```
 
-### 2. Manual Token Setup (Legacy)
+### 2. Manual Token Setup
 ```python
 from {{ package_name }} import AuthenticatedClient
 

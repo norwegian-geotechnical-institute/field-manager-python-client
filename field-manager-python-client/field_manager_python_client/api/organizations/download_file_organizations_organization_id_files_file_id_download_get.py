@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     file_id: UUID,
     *,
     size: ImageSize | Unset = UNSET,
@@ -71,7 +71,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -82,7 +82,7 @@ def sync_detailed(
      Download the file blob content by organization_id and file_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         file_id (UUID):
         size (ImageSize | Unset):
 
@@ -108,7 +108,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -119,7 +119,7 @@ def sync(
      Download the file blob content by organization_id and file_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         file_id (UUID):
         size (ImageSize | Unset):
 
@@ -140,7 +140,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -151,7 +151,7 @@ async def asyncio_detailed(
      Download the file blob content by organization_id and file_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         file_id (UUID):
         size (ImageSize | Unset):
 
@@ -175,7 +175,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -186,7 +186,7 @@ async def asyncio(
      Download the file blob content by organization_id and file_id
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         file_id (UUID):
         size (ImageSize | Unset):
 

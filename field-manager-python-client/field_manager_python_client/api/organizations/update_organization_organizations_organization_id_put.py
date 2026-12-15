@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     *,
     body: OrganizationUpdate,
 ) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: OrganizationUpdate,
@@ -78,7 +79,7 @@ def sync_detailed(
     (only modifying the attributes you send in except for `updated_at` and `updated_by`)
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (OrganizationUpdate):
 
     Raises:
@@ -102,7 +103,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: OrganizationUpdate,
@@ -115,7 +116,7 @@ def sync(
     (only modifying the attributes you send in except for `updated_at` and `updated_by`)
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (OrganizationUpdate):
 
     Raises:
@@ -134,7 +135,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: OrganizationUpdate,
@@ -147,7 +148,7 @@ async def asyncio_detailed(
     (only modifying the attributes you send in except for `updated_at` and `updated_by`)
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (OrganizationUpdate):
 
     Raises:
@@ -169,7 +170,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: OrganizationUpdate,
@@ -182,7 +183,7 @@ async def asyncio(
     (only modifying the attributes you send in except for `updated_at` and `updated_by`)
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (OrganizationUpdate):
 
     Raises:

@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: BodyCreateShapeProjectsProjectIdShapesPost,
 ) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyCreateShapeProjectsProjectIdShapesPost,
@@ -76,7 +77,7 @@ def sync_detailed(
     file can be a DXF, SHP, or GeoJSON file, or a zip file containing one of these formats.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (BodyCreateShapeProjectsProjectIdShapesPost):
 
     Raises:
@@ -100,7 +101,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyCreateShapeProjectsProjectIdShapesPost,
@@ -111,7 +112,7 @@ def sync(
     file can be a DXF, SHP, or GeoJSON file, or a zip file containing one of these formats.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (BodyCreateShapeProjectsProjectIdShapesPost):
 
     Raises:
@@ -130,7 +131,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyCreateShapeProjectsProjectIdShapesPost,
@@ -141,7 +142,7 @@ async def asyncio_detailed(
     file can be a DXF, SHP, or GeoJSON file, or a zip file containing one of these formats.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (BodyCreateShapeProjectsProjectIdShapesPost):
 
     Raises:
@@ -163,7 +164,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyCreateShapeProjectsProjectIdShapesPost,
@@ -174,7 +175,7 @@ async def asyncio(
     file can be a DXF, SHP, or GeoJSON file, or a zip file containing one of these formats.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (BodyCreateShapeProjectsProjectIdShapesPost):
 
     Raises:

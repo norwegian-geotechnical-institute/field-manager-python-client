@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -73,7 +73,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -95,7 +95,7 @@ def sync_detailed(
     or use the location export endpoint.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         export_type (MethodExportType):
@@ -125,7 +125,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -147,7 +147,7 @@ def sync(
     or use the location export endpoint.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         export_type (MethodExportType):
@@ -172,7 +172,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -194,7 +194,7 @@ async def asyncio_detailed(
     or use the location export endpoint.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         export_type (MethodExportType):
@@ -222,7 +222,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -244,7 +244,7 @@ async def asyncio(
     or use the location export endpoint.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         export_type (MethodExportType):

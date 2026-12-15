@@ -6,6 +6,7 @@ class ExportType(str, Enum):
     LOCATIONGEOJSON = "LocationGeoJSON"
     LOCATIONKOF = "LocationKOF"
     LOCATIONLAS = "LocationLAS"
+    LOCATIONPXY = "LocationPXY"
     LOCATIONXLS = "LocationXLS"
     METHODDXF = "MethodDXF"
     METHODFILES = "MethodFiles"

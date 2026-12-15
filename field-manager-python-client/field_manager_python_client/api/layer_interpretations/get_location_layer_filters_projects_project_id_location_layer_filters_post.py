@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: LocationLayerFilterRequest,
 ) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationLayerFilterRequest,
@@ -77,7 +78,7 @@ def sync_detailed(
     Returns locations with map coordinates and resolved rule/color for rendering.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationLayerFilterRequest):
 
     Raises:
@@ -101,7 +102,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationLayerFilterRequest,
@@ -113,7 +114,7 @@ def sync(
     Returns locations with map coordinates and resolved rule/color for rendering.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationLayerFilterRequest):
 
     Raises:
@@ -132,7 +133,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationLayerFilterRequest,
@@ -144,7 +145,7 @@ async def asyncio_detailed(
     Returns locations with map coordinates and resolved rule/color for rendering.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationLayerFilterRequest):
 
     Raises:
@@ -166,7 +167,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationLayerFilterRequest,
@@ -178,7 +179,7 @@ async def asyncio(
     Returns locations with map coordinates and resolved rule/color for rendering.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationLayerFilterRequest):
 
     Raises:

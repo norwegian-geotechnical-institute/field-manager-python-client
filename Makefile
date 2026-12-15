@@ -8,7 +8,7 @@ OPENAPI_SPEC_URL=https://app.test.fieldmanager.io/api/location/openapi.json
 
 # Install the required library using pipx
 install:  ## Install openapi-python-client using pipx
-	pipx install openapi-python-client --include-deps
+	pipx install "openapi-python-client==0.29.0" --include-deps
 	openapi-python-client --install-completion
 
 # Install jq
@@ -48,6 +48,7 @@ generate: clear_log get_version  ## Generate API client from OpenAPI spec
 	@echo "Generating API client..."
 	openapi-python-client --version > logs/log 2>&1
 	openapi-python-client generate --path $(OPENAPI_SPEC) --overwrite --custom-template-path=templates --config config.yaml >> logs/log 2>&1
+	git checkout HEAD -- field-manager-python-client/field_manager_python_client/auth.py field-manager-python-client/tests field-manager-python-client/poetry.lock
 
 # A shortcut to install dependencies and then generate the client
 all: install install_jq generate  ## Install dependencies and generate client

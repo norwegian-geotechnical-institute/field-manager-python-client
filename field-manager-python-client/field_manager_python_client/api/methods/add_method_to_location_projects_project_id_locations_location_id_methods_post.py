@@ -68,7 +68,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     body: MethodADCreate
@@ -520,7 +520,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -588,7 +588,7 @@ def sync_detailed(
      Add method to location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate | MethodDPCreate
             | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate | MethodOTHERCreate
@@ -619,7 +619,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -688,7 +688,7 @@ def sync(
      Add method to location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate | MethodDPCreate
             | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate | MethodOTHERCreate
@@ -714,7 +714,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -782,7 +782,7 @@ async def asyncio_detailed(
      Add method to location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate | MethodDPCreate
             | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate | MethodOTHERCreate
@@ -811,7 +811,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -880,7 +880,7 @@ async def asyncio(
      Add method to location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (MethodADCreate | MethodCDCreate | MethodCPTCreate | MethodDEFCreate | MethodDPCreate
             | MethodDTCreate | MethodESACreate | MethodINCCreate | MethodIWCreate | MethodOTHERCreate

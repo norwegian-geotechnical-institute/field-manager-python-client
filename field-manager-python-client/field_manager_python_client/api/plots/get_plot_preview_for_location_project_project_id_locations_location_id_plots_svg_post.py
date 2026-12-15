@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
 ) -> dict[str, Any]:
 
@@ -57,7 +57,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -65,7 +65,7 @@ def sync_detailed(
     """Get Plot Preview For Location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
 
     Raises:
@@ -89,7 +89,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -97,7 +97,7 @@ def sync(
     """Get Plot Preview For Location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
 
     Raises:
@@ -116,7 +116,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -124,7 +124,7 @@ async def asyncio_detailed(
     """Get Plot Preview For Location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
 
     Raises:
@@ -146,7 +146,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -154,7 +154,7 @@ async def asyncio(
     """Get Plot Preview For Location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
 
     Raises:

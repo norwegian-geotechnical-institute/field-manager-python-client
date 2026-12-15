@@ -14,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     *,
     body: SoilUnitCreate,
@@ -68,7 +68,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -79,7 +79,7 @@ def sync_detailed(
      Create a soil unit in an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         body (SoilUnitCreate): Schema for creating a new soil unit.
 
@@ -105,7 +105,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -116,7 +116,7 @@ def sync(
      Create a soil unit in an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         body (SoilUnitCreate): Schema for creating a new soil unit.
 
@@ -137,7 +137,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -148,7 +148,7 @@ async def asyncio_detailed(
      Create a soil unit in an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         body (SoilUnitCreate): Schema for creating a new soil unit.
 
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -183,7 +183,7 @@ async def asyncio(
      Create a soil unit in an organization layer group template.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         layer_group_id (UUID):
         body (SoilUnitCreate): Schema for creating a new soil unit.
 

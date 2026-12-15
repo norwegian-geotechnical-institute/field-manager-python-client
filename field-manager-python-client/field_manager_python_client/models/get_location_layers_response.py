@@ -20,14 +20,14 @@ class GetLocationLayersResponse:
 
     Attributes:
         layer_group_location_association_id (None | UUID):
-        layer_group_id (None | UUID):
-        layer_group_name (None | str):
+        layer_group_id (UUID):
+        layer_group_name (str):
         intervals (list[LayerIntervalWithSoilUnit]):
     """
 
     layer_group_location_association_id: None | UUID
-    layer_group_id: None | UUID
-    layer_group_name: None | str
+    layer_group_id: UUID
+    layer_group_name: str
     intervals: list[LayerIntervalWithSoilUnit]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -38,13 +38,8 @@ class GetLocationLayersResponse:
         else:
             layer_group_location_association_id = self.layer_group_location_association_id
 
-        layer_group_id: None | str
-        if isinstance(self.layer_group_id, UUID):
-            layer_group_id = str(self.layer_group_id)
-        else:
-            layer_group_id = self.layer_group_id
+        layer_group_id = str(self.layer_group_id)
 
-        layer_group_name: None | str
         layer_group_name = self.layer_group_name
 
         intervals = []
@@ -88,27 +83,9 @@ class GetLocationLayersResponse:
             d.pop("layer_group_location_association_id")
         )
 
-        def _parse_layer_group_id(data: object) -> None | UUID:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                layer_group_id_type_0 = UUID(data)
+        layer_group_id = UUID(d.pop("layer_group_id"))
 
-                return layer_group_id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | UUID, data)
-
-        layer_group_id = _parse_layer_group_id(d.pop("layer_group_id"))
-
-        def _parse_layer_group_name(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
-
-        layer_group_name = _parse_layer_group_name(d.pop("layer_group_name"))
+        layer_group_name = d.pop("layer_group_name")
 
         intervals = []
         _intervals = d.pop("intervals")

@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     linked_project_id: UUID,
     *,
     linked_project_prefix: None | str | Unset = UNSET,
@@ -73,7 +73,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     linked_project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -87,7 +87,7 @@ def sync_detailed(
     string.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         linked_project_id (UUID):
         linked_project_prefix (None | str | Unset):
 
@@ -113,7 +113,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     linked_project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -127,7 +127,7 @@ def sync(
     string.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         linked_project_id (UUID):
         linked_project_prefix (None | str | Unset):
 
@@ -148,7 +148,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     linked_project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -162,7 +162,7 @@ async def asyncio_detailed(
     string.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         linked_project_id (UUID):
         linked_project_prefix (None | str | Unset):
 
@@ -186,7 +186,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     linked_project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -200,7 +200,7 @@ async def asyncio(
     string.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         linked_project_id (UUID):
         linked_project_prefix (None | str | Unset):
 

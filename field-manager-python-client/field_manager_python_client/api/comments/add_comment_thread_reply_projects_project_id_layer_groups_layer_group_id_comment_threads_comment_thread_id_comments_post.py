@@ -7,50 +7,54 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_location_layers_response import GetLocationLayersResponse
+from ...models.comment import Comment
+from ...models.comment_create import CommentCreate
 from ...models.http_validation_error import HTTPValidationError
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
+    layer_group_id: UUID,
+    comment_thread_id: UUID,
     *,
-    layer_group_id: None | Unset | UUID = UNSET,
+    body: CommentCreate,
+    location_id: UUID,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
 
-    json_layer_group_id: None | str | Unset
-    if isinstance(layer_group_id, Unset):
-        json_layer_group_id = UNSET
-    elif isinstance(layer_group_id, UUID):
-        json_layer_group_id = str(layer_group_id)
-    else:
-        json_layer_group_id = layer_group_id
-    params["layer_group_id"] = json_layer_group_id
+    json_location_id = str(location_id)
+    params["location_id"] = json_location_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
-        "method": "get",
-        "url": "/projects/{project_id}/locations/{location_id}/layer-interpretation".format(
+        "method": "post",
+        "url": "/projects/{project_id}/layer-groups/{layer_group_id}/comment-threads/{comment_thread_id}/comments".format(
             project_id=quote(str(project_id), safe=""),
-            location_id=quote(str(location_id), safe=""),
+            layer_group_id=quote(str(layer_group_id), safe=""),
+            comment_thread_id=quote(str(comment_thread_id), safe=""),
         ),
         "params": params,
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> GetLocationLayersResponse | HTTPValidationError | None:
-    if response.status_code == 200:
-        response_200 = GetLocationLayersResponse.from_dict(response.json())
+) -> Comment | HTTPValidationError | None:
+    if response.status_code == 201:
+        response_201 = Comment.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 422:
         response_422 = HTTPValidationError.from_dict(response.json())
@@ -65,7 +69,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[GetLocationLayersResponse | HTTPValidationError]:
+) -> Response[Comment | HTTPValidationError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -75,33 +79,39 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
+    layer_group_id: UUID,
+    comment_thread_id: UUID,
     *,
     client: AuthenticatedClient,
-    layer_group_id: None | Unset | UUID = UNSET,
-) -> Response[GetLocationLayersResponse | HTTPValidationError]:
-    """Get Location Layers
+    body: CommentCreate,
+    location_id: UUID,
+) -> Response[Comment | HTTPValidationError]:
+    """Add Comment Thread Reply
 
-     Get layer interpretation for a location. Returns intervals sorted by start_depth.
+     Add a comment to a layer-interpretation thread.
 
     Args:
-        project_id (str):
+        project_id (UUID):
+        layer_group_id (UUID):
+        comment_thread_id (UUID):
         location_id (UUID):
-        layer_group_id (None | Unset | UUID):
+        body (CommentCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetLocationLayersResponse | HTTPValidationError]
+        Response[Comment | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        location_id=location_id,
         layer_group_id=layer_group_id,
+        comment_thread_id=comment_thread_id,
+        body=body,
+        location_id=location_id,
     )
 
     response = client.get_httpx_client().request(
@@ -112,65 +122,77 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
+    layer_group_id: UUID,
+    comment_thread_id: UUID,
     *,
     client: AuthenticatedClient,
-    layer_group_id: None | Unset | UUID = UNSET,
-) -> GetLocationLayersResponse | HTTPValidationError | None:
-    """Get Location Layers
+    body: CommentCreate,
+    location_id: UUID,
+) -> Comment | HTTPValidationError | None:
+    """Add Comment Thread Reply
 
-     Get layer interpretation for a location. Returns intervals sorted by start_depth.
+     Add a comment to a layer-interpretation thread.
 
     Args:
-        project_id (str):
+        project_id (UUID):
+        layer_group_id (UUID):
+        comment_thread_id (UUID):
         location_id (UUID):
-        layer_group_id (None | Unset | UUID):
+        body (CommentCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetLocationLayersResponse | HTTPValidationError
+        Comment | HTTPValidationError
     """
 
     return sync_detailed(
         project_id=project_id,
-        location_id=location_id,
-        client=client,
         layer_group_id=layer_group_id,
+        comment_thread_id=comment_thread_id,
+        client=client,
+        body=body,
+        location_id=location_id,
     ).parsed
 
 
 async def asyncio_detailed(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
+    layer_group_id: UUID,
+    comment_thread_id: UUID,
     *,
     client: AuthenticatedClient,
-    layer_group_id: None | Unset | UUID = UNSET,
-) -> Response[GetLocationLayersResponse | HTTPValidationError]:
-    """Get Location Layers
+    body: CommentCreate,
+    location_id: UUID,
+) -> Response[Comment | HTTPValidationError]:
+    """Add Comment Thread Reply
 
-     Get layer interpretation for a location. Returns intervals sorted by start_depth.
+     Add a comment to a layer-interpretation thread.
 
     Args:
-        project_id (str):
+        project_id (UUID):
+        layer_group_id (UUID):
+        comment_thread_id (UUID):
         location_id (UUID):
-        layer_group_id (None | Unset | UUID):
+        body (CommentCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetLocationLayersResponse | HTTPValidationError]
+        Response[Comment | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        location_id=location_id,
         layer_group_id=layer_group_id,
+        comment_thread_id=comment_thread_id,
+        body=body,
+        location_id=location_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -179,34 +201,40 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
-    location_id: UUID,
+    project_id: UUID,
+    layer_group_id: UUID,
+    comment_thread_id: UUID,
     *,
     client: AuthenticatedClient,
-    layer_group_id: None | Unset | UUID = UNSET,
-) -> GetLocationLayersResponse | HTTPValidationError | None:
-    """Get Location Layers
+    body: CommentCreate,
+    location_id: UUID,
+) -> Comment | HTTPValidationError | None:
+    """Add Comment Thread Reply
 
-     Get layer interpretation for a location. Returns intervals sorted by start_depth.
+     Add a comment to a layer-interpretation thread.
 
     Args:
-        project_id (str):
+        project_id (UUID):
+        layer_group_id (UUID):
+        comment_thread_id (UUID):
         location_id (UUID):
-        layer_group_id (None | Unset | UUID):
+        body (CommentCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetLocationLayersResponse | HTTPValidationError
+        Comment | HTTPValidationError
     """
 
     return (
         await asyncio_detailed(
             project_id=project_id,
-            location_id=location_id,
-            client=client,
             layer_group_id=layer_group_id,
+            comment_thread_id=comment_thread_id,
+            client=client,
+            body=body,
+            location_id=location_id,
         )
     ).parsed

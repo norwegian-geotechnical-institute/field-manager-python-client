@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
-from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,17 +18,13 @@ class SaveLayerInterpretationRequest:
     """Request schema for saving layer interpretation.
 
     Attributes:
-        layer_group_id (UUID):
         intervals (list[LayerIntervalCreate]):
     """
 
-    layer_group_id: UUID
     intervals: list[LayerIntervalCreate]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        layer_group_id = str(self.layer_group_id)
-
         intervals = []
         for intervals_item_data in self.intervals:
             intervals_item = intervals_item_data.to_dict()
@@ -39,7 +34,6 @@ class SaveLayerInterpretationRequest:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "layer_group_id": layer_group_id,
                 "intervals": intervals,
             }
         )
@@ -51,8 +45,6 @@ class SaveLayerInterpretationRequest:
         from ..models.layer_interval_create import LayerIntervalCreate
 
         d = dict(src_dict)
-        layer_group_id = UUID(d.pop("layer_group_id"))
-
         intervals = []
         _intervals = d.pop("intervals")
         for intervals_item_data in _intervals:
@@ -61,7 +53,6 @@ class SaveLayerInterpretationRequest:
             intervals.append(intervals_item)
 
         save_layer_interpretation_request = cls(
-            layer_group_id=layer_group_id,
             intervals=intervals,
         )
 

@@ -30,8 +30,10 @@ class Organization:
         default_role (RoleEnum):
         can_approve_method (list[ProjectRoleEnum]):
         can_revoke_method_approval (list[ProjectRoleEnum]):
+        sync_with_nadag (bool):
         external_id (None | str | Unset):
         short_name (None | str | Unset):
+        number (None | str | Unset):
         email_domains (None | str | Unset):
         authentication_alias (None | str | Unset):
         authentication_issuer (None | str | Unset):
@@ -48,8 +50,10 @@ class Organization:
     default_role: RoleEnum
     can_approve_method: list[ProjectRoleEnum]
     can_revoke_method_approval: list[ProjectRoleEnum]
+    sync_with_nadag: bool
     external_id: None | str | Unset = UNSET
     short_name: None | str | Unset = UNSET
+    number: None | str | Unset = UNSET
     email_domains: None | str | Unset = UNSET
     authentication_alias: None | str | Unset = UNSET
     authentication_issuer: None | str | Unset = UNSET
@@ -81,6 +85,8 @@ class Organization:
             can_revoke_method_approval_item = can_revoke_method_approval_item_data.value
             can_revoke_method_approval.append(can_revoke_method_approval_item)
 
+        sync_with_nadag = self.sync_with_nadag
+
         external_id: None | str | Unset
         if isinstance(self.external_id, Unset):
             external_id = UNSET
@@ -92,6 +98,12 @@ class Organization:
             short_name = UNSET
         else:
             short_name = self.short_name
+
+        number: None | str | Unset
+        if isinstance(self.number, Unset):
+            number = UNSET
+        else:
+            number = self.number
 
         email_domains: None | str | Unset
         if isinstance(self.email_domains, Unset):
@@ -160,12 +172,15 @@ class Organization:
                 "default_role": default_role,
                 "can_approve_method": can_approve_method,
                 "can_revoke_method_approval": can_revoke_method_approval,
+                "sync_with_nadag": sync_with_nadag,
             }
         )
         if external_id is not UNSET:
             field_dict["external_id"] = external_id
         if short_name is not UNSET:
             field_dict["short_name"] = short_name
+        if number is not UNSET:
+            field_dict["number"] = number
         if email_domains is not UNSET:
             field_dict["email_domains"] = email_domains
         if authentication_alias is not UNSET:
@@ -212,6 +227,8 @@ class Organization:
 
             can_revoke_method_approval.append(can_revoke_method_approval_item)
 
+        sync_with_nadag = d.pop("sync_with_nadag")
+
         def _parse_external_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -229,6 +246,15 @@ class Organization:
             return cast(None | str | Unset, data)
 
         short_name = _parse_short_name(d.pop("short_name", UNSET))
+
+        def _parse_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        number = _parse_number(d.pop("number", UNSET))
 
         def _parse_email_domains(data: object) -> None | str | Unset:
             if data is None:
@@ -341,8 +367,10 @@ class Organization:
             default_role=default_role,
             can_approve_method=can_approve_method,
             can_revoke_method_approval=can_revoke_method_approval,
+            sync_with_nadag=sync_with_nadag,
             external_id=external_id,
             short_name=short_name,
+            number=number,
             email_domains=email_domains,
             authentication_alias=authentication_alias,
             authentication_issuer=authentication_issuer,

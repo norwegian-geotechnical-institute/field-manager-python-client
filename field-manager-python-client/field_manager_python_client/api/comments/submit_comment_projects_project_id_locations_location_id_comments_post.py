@@ -14,7 +14,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     body: CommentCreate,
@@ -83,7 +83,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -95,7 +95,7 @@ def sync_detailed(
      Submit new comment on method or location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (None | Unset | UUID):
         body (CommentCreate):
@@ -123,7 +123,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -135,7 +135,7 @@ def sync(
      Submit new comment on method or location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (None | Unset | UUID):
         body (CommentCreate):
@@ -158,7 +158,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -170,7 +170,7 @@ async def asyncio_detailed(
      Submit new comment on method or location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (None | Unset | UUID):
         body (CommentCreate):
@@ -196,7 +196,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -208,7 +208,7 @@ async def asyncio(
      Submit new comment on method or location
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (None | Unset | UUID):
         body (CommentCreate):

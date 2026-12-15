@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -15,7 +16,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost,
     srid: int | None | Unset = UNSET,
@@ -93,7 +94,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost,
@@ -112,7 +113,7 @@ def sync_detailed(
     the system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         srid (int | None | Unset):
         swap_x_y (bool | None | Unset):  Default: False.
         body (BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost):
@@ -140,7 +141,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost,
@@ -159,7 +160,7 @@ def sync(
     the system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         srid (int | None | Unset):
         swap_x_y (bool | None | Unset):  Default: False.
         body (BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost):
@@ -182,7 +183,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost,
@@ -201,7 +202,7 @@ async def asyncio_detailed(
     the system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         srid (int | None | Unset):
         swap_x_y (bool | None | Unset):  Default: False.
         body (BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost):
@@ -227,7 +228,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost,
@@ -246,7 +247,7 @@ async def asyncio(
     the system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         srid (int | None | Unset):
         swap_x_y (bool | None | Unset):  Default: False.
         body (BodyUploadLocationsToProjectProjectsProjectIdLocationsUploadPost):

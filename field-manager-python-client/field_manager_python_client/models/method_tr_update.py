@@ -28,7 +28,7 @@ class MethodTRUpdate:
         conducted_at (datetime.datetime | None | Unset):
         method_type_id (Literal[16] | Unset):  Default: 16.
         predrilling_depth (float | None | str | Unset):
-        serial_number (float | None | str | Unset):
+        serial_number (None | str | Unset):
         stopcode (int | None | Unset):
     """
 
@@ -42,7 +42,7 @@ class MethodTRUpdate:
     conducted_at: datetime.datetime | None | Unset = UNSET
     method_type_id: Literal[16] | Unset = 16
     predrilling_depth: float | None | str | Unset = UNSET
-    serial_number: float | None | str | Unset = UNSET
+    serial_number: None | str | Unset = UNSET
     stopcode: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -111,7 +111,7 @@ class MethodTRUpdate:
         else:
             predrilling_depth = self.predrilling_depth
 
-        serial_number: float | None | str | Unset
+        serial_number: None | str | Unset
         if isinstance(self.serial_number, Unset):
             serial_number = UNSET
         else:
@@ -274,12 +274,12 @@ class MethodTRUpdate:
 
         predrilling_depth = _parse_predrilling_depth(d.pop("predrilling_depth", UNSET))
 
-        def _parse_serial_number(data: object) -> float | None | str | Unset:
+        def _parse_serial_number(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         serial_number = _parse_serial_number(d.pop("serial_number", UNSET))
 

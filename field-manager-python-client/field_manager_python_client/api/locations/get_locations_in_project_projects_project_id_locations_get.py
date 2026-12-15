@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     skip: int | Unset = 0,
     limit: int | Unset = 100,
@@ -94,7 +95,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -113,7 +114,7 @@ def sync_detailed(
     If method_types are specified, only locations with methods of the specified types are returned.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
         deleted (bool | Unset):  Default: False.
@@ -145,7 +146,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -164,7 +165,7 @@ def sync(
     If method_types are specified, only locations with methods of the specified types are returned.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
         deleted (bool | Unset):  Default: False.
@@ -191,7 +192,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -210,7 +211,7 @@ async def asyncio_detailed(
     If method_types are specified, only locations with methods of the specified types are returned.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
         deleted (bool | Unset):  Default: False.
@@ -240,7 +241,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     skip: int | Unset = 0,
@@ -259,7 +260,7 @@ async def asyncio(
     If method_types are specified, only locations with methods of the specified types are returned.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
         deleted (bool | Unset):  Default: False.

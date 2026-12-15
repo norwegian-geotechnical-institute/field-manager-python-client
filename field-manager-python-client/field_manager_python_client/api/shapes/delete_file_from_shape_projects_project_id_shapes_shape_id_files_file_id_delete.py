@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     file_id: UUID,
 ) -> dict[str, Any]:
@@ -59,7 +59,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     file_id: UUID,
     *,
@@ -70,7 +70,7 @@ def sync_detailed(
      Delete a file from a shape (not sub_shape yet)
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         file_id (UUID):
 
@@ -96,7 +96,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     file_id: UUID,
     *,
@@ -107,7 +107,7 @@ def sync(
      Delete a file from a shape (not sub_shape yet)
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         file_id (UUID):
 
@@ -128,7 +128,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     file_id: UUID,
     *,
@@ -139,7 +139,7 @@ async def asyncio_detailed(
      Delete a file from a shape (not sub_shape yet)
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         file_id (UUID):
 
@@ -163,7 +163,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     file_id: UUID,
     *,
@@ -174,7 +174,7 @@ async def asyncio(
      Delete a file from a shape (not sub_shape yet)
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         file_id (UUID):
 

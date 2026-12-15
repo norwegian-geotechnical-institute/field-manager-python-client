@@ -14,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     model_id: UUID,
     *,
     body: PiezometerModelUpdate,
@@ -82,7 +82,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     model_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -93,7 +93,7 @@ def sync_detailed(
      Update piezometer model
 
     Args:
-        project_id (str):
+        project_id (UUID):
         model_id (UUID):
         body (PiezometerModelUpdate):
 
@@ -119,7 +119,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     model_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -130,7 +130,7 @@ def sync(
      Update piezometer model
 
     Args:
-        project_id (str):
+        project_id (UUID):
         model_id (UUID):
         body (PiezometerModelUpdate):
 
@@ -151,7 +151,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     model_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -162,7 +162,7 @@ async def asyncio_detailed(
      Update piezometer model
 
     Args:
-        project_id (str):
+        project_id (UUID):
         model_id (UUID):
         body (PiezometerModelUpdate):
 
@@ -186,7 +186,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     model_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -197,7 +197,7 @@ async def asyncio(
      Update piezometer model
 
     Args:
-        project_id (str):
+        project_id (UUID):
         model_id (UUID):
         body (PiezometerModelUpdate):
 

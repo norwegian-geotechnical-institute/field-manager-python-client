@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -12,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: Export,
 ) -> dict[str, Any]:
@@ -63,7 +64,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: Export,
@@ -78,6 +79,7 @@ def sync_detailed(
     - **LocationGeoJSON**: Download GeoJSON files.
     - **LocationKOF**: Download KOF files.
     - **LocationLAS**: Download LAS files.
+    - **LocationPXY**: Download PXY files.
     - **LocationXLS**: Download Excel file with key location information (onshore format).
     - **MethodDXF**: Download DXF files for all methods in a Zip file.
     - **MethodFiles**: Download all original uploaded source data files.
@@ -106,7 +108,7 @@ def sync_detailed(
                                    the project's coordinate system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (Export):
 
     Raises:
@@ -130,7 +132,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: Export,
@@ -145,6 +147,7 @@ def sync(
     - **LocationGeoJSON**: Download GeoJSON files.
     - **LocationKOF**: Download KOF files.
     - **LocationLAS**: Download LAS files.
+    - **LocationPXY**: Download PXY files.
     - **LocationXLS**: Download Excel file with key location information (onshore format).
     - **MethodDXF**: Download DXF files for all methods in a Zip file.
     - **MethodFiles**: Download all original uploaded source data files.
@@ -173,7 +176,7 @@ def sync(
                                    the project's coordinate system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (Export):
 
     Raises:
@@ -192,7 +195,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: Export,
@@ -207,6 +210,7 @@ async def asyncio_detailed(
     - **LocationGeoJSON**: Download GeoJSON files.
     - **LocationKOF**: Download KOF files.
     - **LocationLAS**: Download LAS files.
+    - **LocationPXY**: Download PXY files.
     - **LocationXLS**: Download Excel file with key location information (onshore format).
     - **MethodDXF**: Download DXF files for all methods in a Zip file.
     - **MethodFiles**: Download all original uploaded source data files.
@@ -235,7 +239,7 @@ async def asyncio_detailed(
                                    the project's coordinate system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (Export):
 
     Raises:
@@ -257,7 +261,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: Export,
@@ -272,6 +276,7 @@ async def asyncio(
     - **LocationGeoJSON**: Download GeoJSON files.
     - **LocationKOF**: Download KOF files.
     - **LocationLAS**: Download LAS files.
+    - **LocationPXY**: Download PXY files.
     - **LocationXLS**: Download Excel file with key location information (onshore format).
     - **MethodDXF**: Download DXF files for all methods in a Zip file.
     - **MethodFiles**: Download all original uploaded source data files.
@@ -300,7 +305,7 @@ async def asyncio(
                                    the project's coordinate system.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (Export):
 
     Raises:

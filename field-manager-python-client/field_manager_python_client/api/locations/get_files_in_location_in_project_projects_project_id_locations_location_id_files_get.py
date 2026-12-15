@@ -14,7 +14,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     file_type: FileType | None | Unset = UNSET,
@@ -81,7 +81,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -92,7 +92,7 @@ def sync_detailed(
      Return database file objects for a specific location and optional file type
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         file_type (FileType | None | Unset):
 
@@ -118,7 +118,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -129,7 +129,7 @@ def sync(
      Return database file objects for a specific location and optional file type
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         file_type (FileType | None | Unset):
 
@@ -150,7 +150,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -161,7 +161,7 @@ async def asyncio_detailed(
      Return database file objects for a specific location and optional file type
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         file_type (FileType | None | Unset):
 
@@ -185,7 +185,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -196,7 +196,7 @@ async def asyncio(
      Return database file objects for a specific location and optional file type
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         file_type (FileType | None | Unset):
 

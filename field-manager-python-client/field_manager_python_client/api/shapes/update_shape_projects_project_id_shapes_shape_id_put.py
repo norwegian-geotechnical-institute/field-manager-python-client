@@ -14,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     body: ShapeUpdate,
@@ -68,7 +68,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -79,7 +79,7 @@ def sync_detailed(
      Update a Shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (ShapeUpdate):
 
@@ -105,7 +105,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -116,7 +116,7 @@ def sync(
      Update a Shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (ShapeUpdate):
 
@@ -137,7 +137,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -148,7 +148,7 @@ async def asyncio_detailed(
      Update a Shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (ShapeUpdate):
 
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -183,7 +183,7 @@ async def asyncio(
      Update a Shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (ShapeUpdate):
 

@@ -13,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
 ) -> dict[str, Any]:
 
@@ -64,7 +64,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -74,7 +74,7 @@ def sync_detailed(
      Get all files attached to a shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
 
     Raises:
@@ -98,7 +98,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -108,7 +108,7 @@ def sync(
      Get all files attached to a shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
 
     Raises:
@@ -127,7 +127,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -137,7 +137,7 @@ async def asyncio_detailed(
      Get all files attached to a shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
 
     Raises:
@@ -159,7 +159,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -169,7 +169,7 @@ async def asyncio(
      Get all files attached to a shape
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
 
     Raises:

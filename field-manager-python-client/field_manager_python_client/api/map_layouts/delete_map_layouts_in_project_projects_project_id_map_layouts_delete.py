@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: list[UUID],
 ) -> dict[str, Any]:
@@ -66,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[UUID],
@@ -77,7 +77,7 @@ def sync_detailed(
     project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[UUID]):
 
     Raises:
@@ -101,7 +101,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[UUID],
@@ -112,7 +112,7 @@ def sync(
     project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[UUID]):
 
     Raises:
@@ -131,7 +131,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[UUID],
@@ -142,7 +142,7 @@ async def asyncio_detailed(
     project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[UUID]):
 
     Raises:
@@ -164,7 +164,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[UUID],
@@ -175,7 +175,7 @@ async def asyncio(
     project_id.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[UUID]):
 
     Raises:

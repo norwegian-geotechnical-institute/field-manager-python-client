@@ -25,6 +25,8 @@ class File:
         mime_type (str):
         created_at (datetime.datetime):
         comment (None | str | Unset):
+        version (None | str | Unset):
+        report_date (datetime.date | None | Unset): Timezone naive calendar date, as entered by the author
         size (int | None | Unset):
         created_by (None | str | Unset):
         image_size_width (int | None | Unset):
@@ -42,6 +44,8 @@ class File:
     mime_type: str
     created_at: datetime.datetime
     comment: None | str | Unset = UNSET
+    version: None | str | Unset = UNSET
+    report_date: datetime.date | None | Unset = UNSET
     size: int | None | Unset = UNSET
     created_by: None | str | Unset = UNSET
     image_size_width: int | None | Unset = UNSET
@@ -70,6 +74,20 @@ class File:
             comment = UNSET
         else:
             comment = self.comment
+
+        version: None | str | Unset
+        if isinstance(self.version, Unset):
+            version = UNSET
+        else:
+            version = self.version
+
+        report_date: None | str | Unset
+        if isinstance(self.report_date, Unset):
+            report_date = UNSET
+        elif isinstance(self.report_date, datetime.date):
+            report_date = self.report_date.isoformat()
+        else:
+            report_date = self.report_date
 
         size: int | None | Unset
         if isinstance(self.size, Unset):
@@ -135,6 +153,10 @@ class File:
         )
         if comment is not UNSET:
             field_dict["comment"] = comment
+        if version is not UNSET:
+            field_dict["version"] = version
+        if report_date is not UNSET:
+            field_dict["report_date"] = report_date
         if size is not UNSET:
             field_dict["size"] = size
         if created_by is not UNSET:
@@ -177,6 +199,32 @@ class File:
             return cast(None | str | Unset, data)
 
         comment = _parse_comment(d.pop("comment", UNSET))
+
+        def _parse_version(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        version = _parse_version(d.pop("version", UNSET))
+
+        def _parse_report_date(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                report_date_type_0 = datetime.date.fromisoformat(data)
+
+                return report_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        report_date = _parse_report_date(d.pop("report_date", UNSET))
 
         def _parse_size(data: object) -> int | None | Unset:
             if data is None:
@@ -266,6 +314,8 @@ class File:
             mime_type=mime_type,
             created_at=created_at,
             comment=comment,
+            version=version,
+            report_date=report_date,
             size=size,
             created_by=created_by,
             image_size_width=image_size_width,

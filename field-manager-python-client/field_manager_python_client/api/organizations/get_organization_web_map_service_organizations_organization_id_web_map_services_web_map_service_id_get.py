@@ -13,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     web_map_service_id: UUID,
 ) -> dict[str, Any]:
 
@@ -59,7 +59,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     web_map_service_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -69,7 +69,7 @@ def sync_detailed(
      Get a Web Map Service by organization_id and web_map_service_id.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         web_map_service_id (UUID):
 
     Raises:
@@ -93,7 +93,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     web_map_service_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -103,7 +103,7 @@ def sync(
      Get a Web Map Service by organization_id and web_map_service_id.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         web_map_service_id (UUID):
 
     Raises:
@@ -122,7 +122,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     web_map_service_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -132,7 +132,7 @@ async def asyncio_detailed(
      Get a Web Map Service by organization_id and web_map_service_id.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         web_map_service_id (UUID):
 
     Raises:
@@ -154,7 +154,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     web_map_service_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -164,7 +164,7 @@ async def asyncio(
      Get a Web Map Service by organization_id and web_map_service_id.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         web_map_service_id (UUID):
 
     Raises:

@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     body: list[UUID],
@@ -68,7 +68,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -79,7 +79,7 @@ def sync_detailed(
      Soft delete a location's methods by method IDs
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[UUID]):
 
@@ -105,7 +105,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -116,7 +116,7 @@ def sync(
      Soft delete a location's methods by method IDs
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[UUID]):
 
@@ -137,7 +137,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -148,7 +148,7 @@ async def asyncio_detailed(
      Soft delete a location's methods by method IDs
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[UUID]):
 
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -183,7 +183,7 @@ async def asyncio(
      Soft delete a location's methods by method IDs
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (list[UUID]):
 

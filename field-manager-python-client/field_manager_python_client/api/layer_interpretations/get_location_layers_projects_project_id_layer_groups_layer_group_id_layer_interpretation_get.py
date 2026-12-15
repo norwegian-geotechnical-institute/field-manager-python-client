@@ -1,32 +1,36 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_location_layers_response import GetLocationLayersResponse
 from ...models.http_validation_error import HTTPValidationError
-from ...models.nadag_sync_status_details import NadagSyncStatusDetails
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
+    layer_group_id: UUID,
     *,
-    limit: int | Unset = 100,
+    location_id: UUID,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["limit"] = limit
+    json_location_id = str(location_id)
+    params["location_id"] = json_location_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/projects/{project_id}/nadag_sync/status/details".format(
+        "url": "/projects/{project_id}/layer-groups/{layer_group_id}/layer-interpretation".format(
             project_id=quote(str(project_id), safe=""),
+            layer_group_id=quote(str(layer_group_id), safe=""),
         ),
         "params": params,
     }
@@ -36,9 +40,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | NadagSyncStatusDetails | None:
+) -> GetLocationLayersResponse | HTTPValidationError | None:
     if response.status_code == 200:
-        response_200 = NadagSyncStatusDetails.from_dict(response.json())
+        response_200 = GetLocationLayersResponse.from_dict(response.json())
 
         return response_200
 
@@ -55,7 +59,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | NadagSyncStatusDetails]:
+) -> Response[GetLocationLayersResponse | HTTPValidationError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,31 +69,36 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
+    layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
-    limit: int | Unset = 100,
-) -> Response[HTTPValidationError | NadagSyncStatusDetails]:
-    """Get Nadag Sync Status Details
+    location_id: UUID,
+) -> Response[GetLocationLayersResponse | HTTPValidationError]:
+    """Get Location Layers
 
-     Get detailed NADAG sync candidates, blockers, and a capped list of the latest failed sync rows for a
-    project.
+     Get a location's layer interpretation in a project layer group, with intervals sorted by
+    ``start_depth``.
+
+    ``location_id`` may belong to a project linked from ``project_id``.
 
     Args:
-        project_id (str):
-        limit (int | Unset):  Default: 100.
+        project_id (UUID):
+        layer_group_id (UUID):
+        location_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | NadagSyncStatusDetails]
+        Response[GetLocationLayersResponse | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        limit=limit,
+        layer_group_id=layer_group_id,
+        location_id=location_id,
     )
 
     response = client.get_httpx_client().request(
@@ -100,61 +109,71 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
+    layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
-    limit: int | Unset = 100,
-) -> HTTPValidationError | NadagSyncStatusDetails | None:
-    """Get Nadag Sync Status Details
+    location_id: UUID,
+) -> GetLocationLayersResponse | HTTPValidationError | None:
+    """Get Location Layers
 
-     Get detailed NADAG sync candidates, blockers, and a capped list of the latest failed sync rows for a
-    project.
+     Get a location's layer interpretation in a project layer group, with intervals sorted by
+    ``start_depth``.
+
+    ``location_id`` may belong to a project linked from ``project_id``.
 
     Args:
-        project_id (str):
-        limit (int | Unset):  Default: 100.
+        project_id (UUID):
+        layer_group_id (UUID):
+        location_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | NadagSyncStatusDetails
+        GetLocationLayersResponse | HTTPValidationError
     """
 
     return sync_detailed(
         project_id=project_id,
+        layer_group_id=layer_group_id,
         client=client,
-        limit=limit,
+        location_id=location_id,
     ).parsed
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
+    layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
-    limit: int | Unset = 100,
-) -> Response[HTTPValidationError | NadagSyncStatusDetails]:
-    """Get Nadag Sync Status Details
+    location_id: UUID,
+) -> Response[GetLocationLayersResponse | HTTPValidationError]:
+    """Get Location Layers
 
-     Get detailed NADAG sync candidates, blockers, and a capped list of the latest failed sync rows for a
-    project.
+     Get a location's layer interpretation in a project layer group, with intervals sorted by
+    ``start_depth``.
+
+    ``location_id`` may belong to a project linked from ``project_id``.
 
     Args:
-        project_id (str):
-        limit (int | Unset):  Default: 100.
+        project_id (UUID):
+        layer_group_id (UUID):
+        location_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | NadagSyncStatusDetails]
+        Response[GetLocationLayersResponse | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        limit=limit,
+        layer_group_id=layer_group_id,
+        location_id=location_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -163,32 +182,37 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
+    layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
-    limit: int | Unset = 100,
-) -> HTTPValidationError | NadagSyncStatusDetails | None:
-    """Get Nadag Sync Status Details
+    location_id: UUID,
+) -> GetLocationLayersResponse | HTTPValidationError | None:
+    """Get Location Layers
 
-     Get detailed NADAG sync candidates, blockers, and a capped list of the latest failed sync rows for a
-    project.
+     Get a location's layer interpretation in a project layer group, with intervals sorted by
+    ``start_depth``.
+
+    ``location_id`` may belong to a project linked from ``project_id``.
 
     Args:
-        project_id (str):
-        limit (int | Unset):  Default: 100.
+        project_id (UUID):
+        layer_group_id (UUID):
+        location_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | NadagSyncStatusDetails
+        GetLocationLayersResponse | HTTPValidationError
     """
 
     return (
         await asyncio_detailed(
             project_id=project_id,
+            layer_group_id=layer_group_id,
             client=client,
-            limit=limit,
+            location_id=location_id,
         )
     ).parsed

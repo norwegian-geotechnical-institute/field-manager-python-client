@@ -40,7 +40,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     skip: int | Unset = 0,
@@ -423,7 +423,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -468,7 +468,7 @@ def sync_detailed(
     union of all possible attributes for all return types.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
@@ -496,7 +496,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -542,7 +542,7 @@ def sync(
     union of all possible attributes for all return types.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
@@ -565,7 +565,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -610,7 +610,7 @@ async def asyncio_detailed(
     union of all possible attributes for all return types.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.
@@ -636,7 +636,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -682,7 +682,7 @@ async def asyncio(
     union of all possible attributes for all return types.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         skip (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 100.

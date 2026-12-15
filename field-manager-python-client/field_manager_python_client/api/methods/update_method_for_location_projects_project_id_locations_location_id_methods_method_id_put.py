@@ -68,7 +68,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -522,7 +522,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -591,7 +591,7 @@ def sync_detailed(
      Deprecated endpoint. Use the PATCH method instead. This is scheduled for deletion in June 2026.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         body (MethodADUpdate | MethodCDUpdate | MethodCPTUpdate | MethodDEFUpdate | MethodDPUpdate
@@ -624,7 +624,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -694,7 +694,7 @@ def sync(
      Deprecated endpoint. Use the PATCH method instead. This is scheduled for deletion in June 2026.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         body (MethodADUpdate | MethodCDUpdate | MethodCPTUpdate | MethodDEFUpdate | MethodDPUpdate
@@ -722,7 +722,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -791,7 +791,7 @@ async def asyncio_detailed(
      Deprecated endpoint. Use the PATCH method instead. This is scheduled for deletion in June 2026.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         body (MethodADUpdate | MethodCDUpdate | MethodCPTUpdate | MethodDEFUpdate | MethodDPUpdate
@@ -822,7 +822,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     *,
@@ -892,7 +892,7 @@ async def asyncio(
      Deprecated endpoint. Use the PATCH method instead. This is scheduled for deletion in June 2026.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         body (MethodADUpdate | MethodCDUpdate | MethodCPTUpdate | MethodDEFUpdate | MethodDPUpdate

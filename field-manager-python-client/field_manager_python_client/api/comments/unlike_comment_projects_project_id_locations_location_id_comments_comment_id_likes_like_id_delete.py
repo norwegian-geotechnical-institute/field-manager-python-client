@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     comment_id: UUID,
     like_id: UUID,
@@ -79,7 +79,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     comment_id: UUID,
     like_id: UUID,
@@ -90,7 +90,7 @@ def sync_detailed(
     """Unlike Comment
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         comment_id (UUID):
         like_id (UUID):
@@ -120,7 +120,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     comment_id: UUID,
     like_id: UUID,
@@ -131,7 +131,7 @@ def sync(
     """Unlike Comment
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         comment_id (UUID):
         like_id (UUID):
@@ -156,7 +156,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     comment_id: UUID,
     like_id: UUID,
@@ -167,7 +167,7 @@ async def asyncio_detailed(
     """Unlike Comment
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         comment_id (UUID):
         like_id (UUID):
@@ -195,7 +195,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     comment_id: UUID,
     like_id: UUID,
@@ -206,7 +206,7 @@ async def asyncio(
     """Unlike Comment
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         comment_id (UUID):
         like_id (UUID):

@@ -41,7 +41,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_type_name: MethodTypeEnumStr,
     *,
@@ -426,7 +426,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_type_name: MethodTypeEnumStr,
     *,
@@ -471,7 +471,7 @@ def sync_detailed(
      Get all methods of type `method_type_name` from location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_type_name (MethodTypeEnumStr):
         skip (int | Unset):  Default: 0.
@@ -501,7 +501,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_type_name: MethodTypeEnumStr,
     *,
@@ -547,7 +547,7 @@ def sync(
      Get all methods of type `method_type_name` from location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_type_name (MethodTypeEnumStr):
         skip (int | Unset):  Default: 0.
@@ -572,7 +572,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_type_name: MethodTypeEnumStr,
     *,
@@ -617,7 +617,7 @@ async def asyncio_detailed(
      Get all methods of type `method_type_name` from location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_type_name (MethodTypeEnumStr):
         skip (int | Unset):  Default: 0.
@@ -645,7 +645,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_type_name: MethodTypeEnumStr,
     *,
@@ -691,7 +691,7 @@ async def asyncio(
      Get all methods of type `method_type_name` from location.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_type_name (MethodTypeEnumStr):
         skip (int | Unset):  Default: 0.

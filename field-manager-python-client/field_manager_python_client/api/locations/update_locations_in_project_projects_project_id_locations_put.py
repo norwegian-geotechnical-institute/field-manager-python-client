@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: list[LocationUpdate],
 ) -> dict[str, Any]:
@@ -73,7 +74,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[LocationUpdate],
@@ -83,7 +84,7 @@ def sync_detailed(
      Batch updates locations
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[LocationUpdate]):
 
     Raises:
@@ -107,7 +108,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[LocationUpdate],
@@ -117,7 +118,7 @@ def sync(
      Batch updates locations
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[LocationUpdate]):
 
     Raises:
@@ -136,7 +137,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[LocationUpdate],
@@ -146,7 +147,7 @@ async def asyncio_detailed(
      Batch updates locations
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[LocationUpdate]):
 
     Raises:
@@ -168,7 +169,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: list[LocationUpdate],
@@ -178,7 +179,7 @@ async def asyncio(
      Batch updates locations
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (list[LocationUpdate]):
 
     Raises:
