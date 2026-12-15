@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,37 +11,30 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.nadag_sync_blocker import NadagSyncBlocker
-    from ..models.nadag_sync_failed_sync import NadagSyncFailedSync
-    from ..models.nadag_sync_ready_items import NadagSyncReadyItems
+    from ..models.nadag_sync_location_status_counts import NadagSyncLocationStatusCounts
 
 
-T = TypeVar("T", bound="NadagSyncStatusDetails")
+T = TypeVar("T", bound="NadagSyncLocationStatus")
 
 
 @_attrs_define
-class NadagSyncStatusDetails:
+class NadagSyncLocationStatus:
     """
     Attributes:
         project_id (UUID):
-        required_to_sync (bool):
-        ready (NadagSyncReadyItems):
         blockers (list[NadagSyncBlocker] | Unset):
-        failed_syncs (list[NadagSyncFailedSync] | Unset):
+        counts (NadagSyncLocationStatusCounts | None | Unset):
     """
 
     project_id: UUID
-    required_to_sync: bool
-    ready: NadagSyncReadyItems
     blockers: list[NadagSyncBlocker] | Unset = UNSET
-    failed_syncs: list[NadagSyncFailedSync] | Unset = UNSET
+    counts: NadagSyncLocationStatusCounts | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.nadag_sync_location_status_counts import NadagSyncLocationStatusCounts
+
         project_id = str(self.project_id)
-
-        required_to_sync = self.required_to_sync
-
-        ready = self.ready.to_dict()
 
         blockers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.blockers, Unset):
@@ -50,41 +43,35 @@ class NadagSyncStatusDetails:
                 blockers_item = blockers_item_data.to_dict()
                 blockers.append(blockers_item)
 
-        failed_syncs: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.failed_syncs, Unset):
-            failed_syncs = []
-            for failed_syncs_item_data in self.failed_syncs:
-                failed_syncs_item = failed_syncs_item_data.to_dict()
-                failed_syncs.append(failed_syncs_item)
+        counts: dict[str, Any] | None | Unset
+        if isinstance(self.counts, Unset):
+            counts = UNSET
+        elif isinstance(self.counts, NadagSyncLocationStatusCounts):
+            counts = self.counts.to_dict()
+        else:
+            counts = self.counts
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "project_id": project_id,
-                "required_to_sync": required_to_sync,
-                "ready": ready,
             }
         )
         if blockers is not UNSET:
             field_dict["blockers"] = blockers
-        if failed_syncs is not UNSET:
-            field_dict["failed_syncs"] = failed_syncs
+        if counts is not UNSET:
+            field_dict["counts"] = counts
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.nadag_sync_blocker import NadagSyncBlocker
-        from ..models.nadag_sync_failed_sync import NadagSyncFailedSync
-        from ..models.nadag_sync_ready_items import NadagSyncReadyItems
+        from ..models.nadag_sync_location_status_counts import NadagSyncLocationStatusCounts
 
         d = dict(src_dict)
         project_id = UUID(d.pop("project_id"))
-
-        required_to_sync = d.pop("required_to_sync")
-
-        ready = NadagSyncReadyItems.from_dict(d.pop("ready"))
 
         _blockers = d.pop("blockers", UNSET)
         blockers: list[NadagSyncBlocker] | Unset = UNSET
@@ -95,25 +82,31 @@ class NadagSyncStatusDetails:
 
                 blockers.append(blockers_item)
 
-        _failed_syncs = d.pop("failed_syncs", UNSET)
-        failed_syncs: list[NadagSyncFailedSync] | Unset = UNSET
-        if _failed_syncs is not UNSET:
-            failed_syncs = []
-            for failed_syncs_item_data in _failed_syncs:
-                failed_syncs_item = NadagSyncFailedSync.from_dict(failed_syncs_item_data)
+        def _parse_counts(data: object) -> NadagSyncLocationStatusCounts | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                counts_type_0 = NadagSyncLocationStatusCounts.from_dict(data)
 
-                failed_syncs.append(failed_syncs_item)
+                return counts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(NadagSyncLocationStatusCounts | None | Unset, data)
 
-        nadag_sync_status_details = cls(
+        counts = _parse_counts(d.pop("counts", UNSET))
+
+        nadag_sync_location_status = cls(
             project_id=project_id,
-            required_to_sync=required_to_sync,
-            ready=ready,
             blockers=blockers,
-            failed_syncs=failed_syncs,
+            counts=counts,
         )
 
-        nadag_sync_status_details.additional_properties = d
-        return nadag_sync_status_details
+        nadag_sync_location_status.additional_properties = d
+        return nadag_sync_location_status
 
     @property
     def additional_keys(self) -> list[str]:

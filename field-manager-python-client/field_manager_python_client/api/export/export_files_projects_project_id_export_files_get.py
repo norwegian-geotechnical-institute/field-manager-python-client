@@ -12,7 +12,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     file_ids: list[UUID] | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -71,7 +71,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     file_ids: list[UUID] | Unset = UNSET,
@@ -84,7 +84,7 @@ def sync_detailed(
     locations and methods in the specified project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_ids (list[UUID] | Unset):
 
     Raises:
@@ -108,7 +108,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     file_ids: list[UUID] | Unset = UNSET,
@@ -121,7 +121,7 @@ def sync(
     locations and methods in the specified project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_ids (list[UUID] | Unset):
 
     Raises:
@@ -140,7 +140,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     file_ids: list[UUID] | Unset = UNSET,
@@ -153,7 +153,7 @@ async def asyncio_detailed(
     locations and methods in the specified project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_ids (list[UUID] | Unset):
 
     Raises:
@@ -175,7 +175,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     file_ids: list[UUID] | Unset = UNSET,
@@ -188,7 +188,7 @@ async def asyncio(
     locations and methods in the specified project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_ids (list[UUID] | Unset):
 
     Raises:

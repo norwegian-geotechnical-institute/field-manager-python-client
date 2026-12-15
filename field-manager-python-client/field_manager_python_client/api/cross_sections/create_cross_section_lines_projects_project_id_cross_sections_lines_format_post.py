@@ -15,7 +15,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     format_: CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat,
     *,
     cross_section_ids: list[UUID] | Unset = UNSET,
@@ -76,7 +76,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     format_: CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat,
     *,
     client: AuthenticatedClient,
@@ -87,7 +87,7 @@ def sync_detailed(
      Get a dxf file or shapefile bundle containing the cross-section lines
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat):
         cross_section_ids (list[UUID] | Unset):
 
@@ -113,7 +113,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     format_: CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat,
     *,
     client: AuthenticatedClient,
@@ -124,7 +124,7 @@ def sync(
      Get a dxf file or shapefile bundle containing the cross-section lines
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat):
         cross_section_ids (list[UUID] | Unset):
 
@@ -145,7 +145,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     format_: CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat,
     *,
     client: AuthenticatedClient,
@@ -156,7 +156,7 @@ async def asyncio_detailed(
      Get a dxf file or shapefile bundle containing the cross-section lines
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat):
         cross_section_ids (list[UUID] | Unset):
 
@@ -180,7 +180,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     format_: CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat,
     *,
     client: AuthenticatedClient,
@@ -191,7 +191,7 @@ async def asyncio(
      Get a dxf file or shapefile bundle containing the cross-section lines
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat):
         cross_section_ids (list[UUID] | Unset):
 

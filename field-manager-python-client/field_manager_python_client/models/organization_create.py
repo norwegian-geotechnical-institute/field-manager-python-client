@@ -23,6 +23,7 @@ class OrganizationCreate:
         name (str):
         organization_id (None | Unset | UUID):
         external_id (None | str | Unset):
+        number (None | str | Unset):
         short_name (None | str | Unset):
         email_domains (None | str | Unset):
         authentication_issuer (None | str | Unset):
@@ -33,11 +34,13 @@ class OrganizationCreate:
         available_standard_ids (list[StandardType] | Unset):
         can_approve_method (list[ProjectRoleEnum] | Unset):
         can_revoke_method_approval (list[ProjectRoleEnum] | Unset):
+        sync_with_nadag (bool | Unset):  Default: True.
     """
 
     name: str
     organization_id: None | Unset | UUID = UNSET
     external_id: None | str | Unset = UNSET
+    number: None | str | Unset = UNSET
     short_name: None | str | Unset = UNSET
     email_domains: None | str | Unset = UNSET
     authentication_issuer: None | str | Unset = UNSET
@@ -48,6 +51,7 @@ class OrganizationCreate:
     available_standard_ids: list[StandardType] | Unset = UNSET
     can_approve_method: list[ProjectRoleEnum] | Unset = UNSET
     can_revoke_method_approval: list[ProjectRoleEnum] | Unset = UNSET
+    sync_with_nadag: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,6 +70,12 @@ class OrganizationCreate:
             external_id = UNSET
         else:
             external_id = self.external_id
+
+        number: None | str | Unset
+        if isinstance(self.number, Unset):
+            number = UNSET
+        else:
+            number = self.number
 
         short_name: None | str | Unset
         if isinstance(self.short_name, Unset):
@@ -138,6 +148,8 @@ class OrganizationCreate:
                 can_revoke_method_approval_item = can_revoke_method_approval_item_data.value
                 can_revoke_method_approval.append(can_revoke_method_approval_item)
 
+        sync_with_nadag = self.sync_with_nadag
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -149,6 +161,8 @@ class OrganizationCreate:
             field_dict["organization_id"] = organization_id
         if external_id is not UNSET:
             field_dict["external_id"] = external_id
+        if number is not UNSET:
+            field_dict["number"] = number
         if short_name is not UNSET:
             field_dict["short_name"] = short_name
         if email_domains is not UNSET:
@@ -169,6 +183,8 @@ class OrganizationCreate:
             field_dict["can_approve_method"] = can_approve_method
         if can_revoke_method_approval is not UNSET:
             field_dict["can_revoke_method_approval"] = can_revoke_method_approval
+        if sync_with_nadag is not UNSET:
+            field_dict["sync_with_nadag"] = sync_with_nadag
 
         return field_dict
 
@@ -202,6 +218,15 @@ class OrganizationCreate:
             return cast(None | str | Unset, data)
 
         external_id = _parse_external_id(d.pop("external_id", UNSET))
+
+        def _parse_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        number = _parse_number(d.pop("number", UNSET))
 
         def _parse_short_name(data: object) -> None | str | Unset:
             if data is None:
@@ -325,10 +350,13 @@ class OrganizationCreate:
 
                 can_revoke_method_approval.append(can_revoke_method_approval_item)
 
+        sync_with_nadag = d.pop("sync_with_nadag", UNSET)
+
         organization_create = cls(
             name=name,
             organization_id=organization_id,
             external_id=external_id,
+            number=number,
             short_name=short_name,
             email_domains=email_domains,
             authentication_issuer=authentication_issuer,
@@ -339,6 +367,7 @@ class OrganizationCreate:
             available_standard_ids=available_standard_ids,
             can_approve_method=can_approve_method,
             can_revoke_method_approval=can_revoke_method_approval,
+            sync_with_nadag=sync_with_nadag,
         )
 
         organization_create.additional_properties = d

@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     file_id: UUID,
     *,
     size: ImageSize | None | Unset = ImageSize.ORIGINAL,
@@ -90,7 +90,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -103,7 +103,7 @@ def sync_detailed(
      Download the file blob content by project_id and file_id
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_id (UUID):
         size (ImageSize | None | Unset):  Default: ImageSize.ORIGINAL.
         geojson (bool | None | Unset):  Default: False.
@@ -133,7 +133,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -146,7 +146,7 @@ def sync(
      Download the file blob content by project_id and file_id
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_id (UUID):
         size (ImageSize | None | Unset):  Default: ImageSize.ORIGINAL.
         geojson (bool | None | Unset):  Default: False.
@@ -171,7 +171,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -184,7 +184,7 @@ async def asyncio_detailed(
      Download the file blob content by project_id and file_id
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_id (UUID):
         size (ImageSize | None | Unset):  Default: ImageSize.ORIGINAL.
         geojson (bool | None | Unset):  Default: False.
@@ -212,7 +212,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     file_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -225,7 +225,7 @@ async def asyncio(
      Download the file blob content by project_id and file_id
 
     Args:
-        project_id (str):
+        project_id (UUID):
         file_id (UUID):
         size (ImageSize | None | Unset):  Default: ImageSize.ORIGINAL.
         geojson (bool | None | Unset):  Default: False.

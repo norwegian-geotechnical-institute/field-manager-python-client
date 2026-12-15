@@ -12,7 +12,7 @@ from ...types import UNSET, Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     cross_section_ids: list[UUID],
 ) -> dict[str, Any]:
@@ -69,7 +69,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     cross_section_ids: list[UUID],
@@ -79,7 +79,7 @@ def sync_detailed(
      Delete a cross section.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_ids (list[UUID]):
 
     Raises:
@@ -103,7 +103,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     cross_section_ids: list[UUID],
@@ -113,7 +113,7 @@ def sync(
      Delete a cross section.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_ids (list[UUID]):
 
     Raises:
@@ -132,7 +132,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     cross_section_ids: list[UUID],
@@ -142,7 +142,7 @@ async def asyncio_detailed(
      Delete a cross section.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_ids (list[UUID]):
 
     Raises:
@@ -164,7 +164,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     cross_section_ids: list[UUID],
@@ -174,7 +174,7 @@ async def asyncio(
      Delete a cross section.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_ids (list[UUID]):
 
     Raises:

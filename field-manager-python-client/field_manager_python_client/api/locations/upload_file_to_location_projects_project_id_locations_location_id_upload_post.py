@@ -43,7 +43,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     body: BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost,
@@ -422,7 +422,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -468,7 +468,7 @@ def sync_detailed(
     .VB, .VIM
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost):
 
@@ -494,7 +494,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -541,7 +541,7 @@ def sync(
     .VB, .VIM
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost):
 
@@ -562,7 +562,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -608,7 +608,7 @@ async def asyncio_detailed(
     .VB, .VIM
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost):
 
@@ -632,7 +632,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -679,7 +679,7 @@ async def asyncio(
     .VB, .VIM
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         body (BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost):
 

@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: LocationCreate,
 ) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationCreate,
@@ -75,7 +76,7 @@ def sync_detailed(
      Add location to project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationCreate):  Example: {'methods': [{'method_type_id': 1}, {'method_type_id':
             2}], 'name': 'Loc01', 'point_easting': 1194547, 'point_northing': 8388298, 'point_z': 0,
             'srid': 3857}.
@@ -101,7 +102,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationCreate,
@@ -111,7 +112,7 @@ def sync(
      Add location to project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationCreate):  Example: {'methods': [{'method_type_id': 1}, {'method_type_id':
             2}], 'name': 'Loc01', 'point_easting': 1194547, 'point_northing': 8388298, 'point_z': 0,
             'srid': 3857}.
@@ -132,7 +133,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationCreate,
@@ -142,7 +143,7 @@ async def asyncio_detailed(
      Add location to project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationCreate):  Example: {'methods': [{'method_type_id': 1}, {'method_type_id':
             2}], 'name': 'Loc01', 'point_easting': 1194547, 'point_northing': 8388298, 'point_z': 0,
             'srid': 3857}.
@@ -166,7 +167,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: LocationCreate,
@@ -176,7 +177,7 @@ async def asyncio(
      Add location to project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (LocationCreate):  Example: {'methods': [{'method_type_id': 1}, {'method_type_id':
             2}], 'name': 'Loc01', 'point_easting': 1194547, 'point_northing': 8388298, 'point_z': 0,
             'srid': 3857}.

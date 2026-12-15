@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     levels: list[WebMapServiceLevel] | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -78,7 +79,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     levels: list[WebMapServiceLevel] | Unset = UNSET,
@@ -91,7 +92,7 @@ def sync_detailed(
     Not specifying any levels will return all levels you have access to.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         levels (list[WebMapServiceLevel] | Unset):
 
     Raises:
@@ -115,7 +116,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     levels: list[WebMapServiceLevel] | Unset = UNSET,
@@ -128,7 +129,7 @@ def sync(
     Not specifying any levels will return all levels you have access to.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         levels (list[WebMapServiceLevel] | Unset):
 
     Raises:
@@ -147,7 +148,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     levels: list[WebMapServiceLevel] | Unset = UNSET,
@@ -160,7 +161,7 @@ async def asyncio_detailed(
     Not specifying any levels will return all levels you have access to.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         levels (list[WebMapServiceLevel] | Unset):
 
     Raises:
@@ -182,7 +183,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     levels: list[WebMapServiceLevel] | Unset = UNSET,
@@ -195,7 +196,7 @@ async def asyncio(
     Not specifying any levels will return all levels you have access to.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         levels (list[WebMapServiceLevel] | Unset):
 
     Raises:

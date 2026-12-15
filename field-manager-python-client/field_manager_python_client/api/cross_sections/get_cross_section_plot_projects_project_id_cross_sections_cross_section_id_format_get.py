@@ -15,7 +15,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     cross_section_id: UUID,
     format_: GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat,
     *,
@@ -81,7 +81,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     cross_section_id: UUID,
     format_: GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat,
     *,
@@ -94,7 +94,7 @@ def sync_detailed(
      Get the dxf-plots for a given cross section within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_id (UUID):
         format_ (GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat):
         include_layer_interpretation (bool | Unset):  Default: False.
@@ -124,7 +124,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     cross_section_id: UUID,
     format_: GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat,
     *,
@@ -137,7 +137,7 @@ def sync(
      Get the dxf-plots for a given cross section within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_id (UUID):
         format_ (GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat):
         include_layer_interpretation (bool | Unset):  Default: False.
@@ -162,7 +162,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     cross_section_id: UUID,
     format_: GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat,
     *,
@@ -175,7 +175,7 @@ async def asyncio_detailed(
      Get the dxf-plots for a given cross section within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_id (UUID):
         format_ (GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat):
         include_layer_interpretation (bool | Unset):  Default: False.
@@ -203,7 +203,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     cross_section_id: UUID,
     format_: GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat,
     *,
@@ -216,7 +216,7 @@ async def asyncio(
      Get the dxf-plots for a given cross section within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         cross_section_id (UUID):
         format_ (GetCrossSectionPlotProjectsProjectIdCrossSectionsCrossSectionIdFormatGetFormat):
         include_layer_interpretation (bool | Unset):  Default: False.

@@ -13,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
 ) -> dict[str, Any]:
 
@@ -59,7 +59,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -71,7 +71,7 @@ def sync_detailed(
     Returns map-ready location coordinates with ordered intervals and soil unit metadata.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
 
     Raises:
@@ -95,7 +95,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -107,7 +107,7 @@ def sync(
     Returns map-ready location coordinates with ordered intervals and soil unit metadata.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
 
     Raises:
@@ -126,7 +126,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -138,7 +138,7 @@ async def asyncio_detailed(
     Returns map-ready location coordinates with ordered intervals and soil unit metadata.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
 
     Raises:
@@ -160,7 +160,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     layer_group_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -172,7 +172,7 @@ async def asyncio(
     Returns map-ready location coordinates with ordered intervals and soil unit metadata.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         layer_group_id (UUID):
 
     Raises:

@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     format_: PlotFormat,
     *,
     body: PlotSequence,
@@ -66,7 +67,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     format_: PlotFormat,
     *,
     client: AuthenticatedClient,
@@ -77,7 +78,7 @@ def sync_detailed(
      Get the plots sequence from any location within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (PlotFormat):
         body (PlotSequence):
 
@@ -103,7 +104,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     format_: PlotFormat,
     *,
     client: AuthenticatedClient,
@@ -114,7 +115,7 @@ def sync(
      Get the plots sequence from any location within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (PlotFormat):
         body (PlotSequence):
 
@@ -135,7 +136,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     format_: PlotFormat,
     *,
     client: AuthenticatedClient,
@@ -146,7 +147,7 @@ async def asyncio_detailed(
      Get the plots sequence from any location within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (PlotFormat):
         body (PlotSequence):
 
@@ -170,7 +171,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     format_: PlotFormat,
     *,
     client: AuthenticatedClient,
@@ -181,7 +182,7 @@ async def asyncio(
      Get the plots sequence from any location within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         format_ (PlotFormat):
         body (PlotSequence):
 

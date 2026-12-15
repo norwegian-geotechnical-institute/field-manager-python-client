@@ -18,7 +18,6 @@ class CRSInfo:
         name (str):
         unit (str): Unit of measurement for coordinate axes (e.g., meter, degree, foot)
         wkt (None | str): Well-Known Text representation of the CRS
-        proj4 (None | str): Proj4 representation of the CRS
         proj_json (None | str): JSON representation of the CRS
     """
 
@@ -27,7 +26,6 @@ class CRSInfo:
     name: str
     unit: str
     wkt: None | str
-    proj4: None | str
     proj_json: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,9 +41,6 @@ class CRSInfo:
         wkt: None | str
         wkt = self.wkt
 
-        proj4: None | str
-        proj4 = self.proj4
-
         proj_json: None | str
         proj_json = self.proj_json
 
@@ -58,7 +53,6 @@ class CRSInfo:
                 "name": name,
                 "unit": unit,
                 "wkt": wkt,
-                "proj4": proj4,
                 "proj_json": proj_json,
             }
         )
@@ -83,13 +77,6 @@ class CRSInfo:
 
         wkt = _parse_wkt(d.pop("wkt"))
 
-        def _parse_proj4(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
-
-        proj4 = _parse_proj4(d.pop("proj4"))
-
         def _parse_proj_json(data: object) -> None | str:
             if data is None:
                 return data
@@ -103,7 +90,6 @@ class CRSInfo:
             name=name,
             unit=unit,
             wkt=wkt,
-            proj4=proj4,
             proj_json=proj_json,
         )
 

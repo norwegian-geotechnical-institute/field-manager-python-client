@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     *,
     include_soil_units: bool | Unset = False,
 ) -> dict[str, Any]:
@@ -87,7 +88,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     include_soil_units: bool | Unset = False,
@@ -97,7 +98,7 @@ def sync_detailed(
      Get layer group templates for an organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         include_soil_units (bool | Unset):  Default: False.
 
     Raises:
@@ -121,7 +122,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     include_soil_units: bool | Unset = False,
@@ -131,7 +132,7 @@ def sync(
      Get layer group templates for an organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         include_soil_units (bool | Unset):  Default: False.
 
     Raises:
@@ -150,7 +151,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     include_soil_units: bool | Unset = False,
@@ -160,7 +161,7 @@ async def asyncio_detailed(
      Get layer group templates for an organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         include_soil_units (bool | Unset):  Default: False.
 
     Raises:
@@ -182,7 +183,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     include_soil_units: bool | Unset = False,
@@ -192,7 +193,7 @@ async def asyncio(
      Get layer group templates for an organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         include_soil_units (bool | Unset):  Default: False.
 
     Raises:

@@ -2,8 +2,6 @@
 
 from .application_class_enum import ApplicationClassEnum
 from .background_map_layer import BackgroundMapLayer
-from .bedrock_info import BedrockInfo
-from .bedrock_type import BedrockType
 from .body_create_shape_projects_project_id_shapes_post import BodyCreateShapeProjectsProjectIdShapesPost
 from .body_upload_file_projects_project_id_locations_location_id_methods_method_id_upload_post import (
     BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPost,
@@ -26,6 +24,10 @@ from .body_upload_locations_to_project_projects_project_id_locations_upload_post
 from .color_mode import ColorMode
 from .comment import Comment
 from .comment_create import CommentCreate
+from .comment_thread import CommentThread
+from .comment_thread_create import CommentThreadCreate
+from .comment_thread_status_enum import CommentThreadStatusEnum
+from .comment_thread_update import CommentThreadUpdate
 from .comment_update import CommentUpdate
 from .cpt_options import CPTOptions
 from .create_cross_section_lines_projects_project_id_cross_sections_lines_format_post_format import (
@@ -225,20 +227,20 @@ from .method_wst_data import MethodWSTData
 from .method_wst_data_create import MethodWSTDataCreate
 from .method_wst_data_update import MethodWSTDataUpdate
 from .method_wst_update import MethodWSTUpdate
+from .nadag_backlog_item import NadagBacklogItem
+from .nadag_backlog_status import NadagBacklogStatus
+from .nadag_project_status import NadagProjectStatus
+from .nadag_status_unavailable_reason import NadagStatusUnavailableReason
 from .nadag_sync_blocker import NadagSyncBlocker
 from .nadag_sync_blocker_code import NadagSyncBlockerCode
-from .nadag_sync_failed_entity_type import NadagSyncFailedEntityType
-from .nadag_sync_failed_sync import NadagSyncFailedSync
+from .nadag_sync_file_state import NadagSyncFileState
+from .nadag_sync_file_status import NadagSyncFileStatus
+from .nadag_sync_files_status import NadagSyncFilesStatus
+from .nadag_sync_location_status import NadagSyncLocationStatus
+from .nadag_sync_location_status_counts import NadagSyncLocationStatusCounts
 from .nadag_sync_message import NadagSyncMessage
 from .nadag_sync_overview_status import NadagSyncOverviewStatus
-from .nadag_sync_ready_items import NadagSyncReadyItems
-from .nadag_sync_ready_location import NadagSyncReadyLocation
-from .nadag_sync_ready_method import NadagSyncReadyMethod
-from .nadag_sync_ready_project import NadagSyncReadyProject
-from .nadag_sync_ready_report import NadagSyncReadyReport
 from .nadag_sync_status import NadagSyncStatus
-from .nadag_sync_status_counts import NadagSyncStatusCounts
-from .nadag_sync_status_details import NadagSyncStatusDetails
 from .nadag_user_id_response import NadagUserIdResponse
 from .nadag_user_id_update import NadagUserIdUpdate
 from .operation import Operation
@@ -272,6 +274,7 @@ from .plot_info_object import PlotInfoObject
 from .plot_info_object_stats_type_0 import PlotInfoObjectStatsType0
 from .plot_sequence import PlotSequence
 from .plot_sequence_options import PlotSequenceOptions
+from .plot_standard import PlotStandard
 from .plot_type import PlotType
 from .project import Project
 from .project_area import ProjectArea
@@ -280,6 +283,7 @@ from .project_area_linkable_project import ProjectAreaLinkableProject
 from .project_area_update import ProjectAreaUpdate
 from .project_create import ProjectCreate
 from .project_info import ProjectInfo
+from .project_last_updated import ProjectLastUpdated
 from .project_role_enum import ProjectRoleEnum
 from .project_search import ProjectSearch
 from .project_summary import ProjectSummary
@@ -307,7 +311,15 @@ from .soil_unit_patch import SoilUnitPatch
 from .sounding_class import SoundingClass
 from .standard import Standard
 from .standard_type import StandardType
+from .stop_code_annotation import StopCodeAnnotation
 from .sub_shape import SubShape
+from .sync_command import SyncCommand
+from .sync_file import SyncFile
+from .sync_history import SyncHistory
+from .sync_location import SyncLocation
+from .sync_method import SyncMethod
+from .sync_operation import SyncOperation
+from .sync_project import SyncProject
 from .sync_status import SyncStatus
 from .transformation_type import TransformationType
 from .user import User
@@ -323,8 +335,6 @@ from .web_map_service_update import WebMapServiceUpdate
 __all__ = (
     "ApplicationClassEnum",
     "BackgroundMapLayer",
-    "BedrockInfo",
-    "BedrockType",
     "BodyCreateShapeProjectsProjectIdShapesPost",
     "BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPost",
     "BodyUploadFileToLocationProjectsProjectIdLocationsLocationIdUploadPost",
@@ -335,6 +345,10 @@ __all__ = (
     "ColorMode",
     "Comment",
     "CommentCreate",
+    "CommentThread",
+    "CommentThreadCreate",
+    "CommentThreadStatusEnum",
+    "CommentThreadUpdate",
     "CommentUpdate",
     "CPTOptions",
     "CreateCrossSectionLinesProjectsProjectIdCrossSectionsLinesFormatPostFormat",
@@ -530,20 +544,20 @@ __all__ = (
     "MethodWSTDataCreate",
     "MethodWSTDataUpdate",
     "MethodWSTUpdate",
+    "NadagBacklogItem",
+    "NadagBacklogStatus",
+    "NadagProjectStatus",
+    "NadagStatusUnavailableReason",
     "NadagSyncBlocker",
     "NadagSyncBlockerCode",
-    "NadagSyncFailedEntityType",
-    "NadagSyncFailedSync",
+    "NadagSyncFilesStatus",
+    "NadagSyncFileState",
+    "NadagSyncFileStatus",
+    "NadagSyncLocationStatus",
+    "NadagSyncLocationStatusCounts",
     "NadagSyncMessage",
     "NadagSyncOverviewStatus",
-    "NadagSyncReadyItems",
-    "NadagSyncReadyLocation",
-    "NadagSyncReadyMethod",
-    "NadagSyncReadyProject",
-    "NadagSyncReadyReport",
     "NadagSyncStatus",
-    "NadagSyncStatusCounts",
-    "NadagSyncStatusDetails",
     "NadagUserIdResponse",
     "NadagUserIdUpdate",
     "Operation",
@@ -577,6 +591,7 @@ __all__ = (
     "PlotInfoObjectStatsType0",
     "PlotSequence",
     "PlotSequenceOptions",
+    "PlotStandard",
     "PlotType",
     "Project",
     "ProjectArea",
@@ -585,6 +600,7 @@ __all__ = (
     "ProjectAreaUpdate",
     "ProjectCreate",
     "ProjectInfo",
+    "ProjectLastUpdated",
     "ProjectRoleEnum",
     "ProjectSearch",
     "ProjectSummary",
@@ -612,7 +628,15 @@ __all__ = (
     "SoundingClass",
     "Standard",
     "StandardType",
+    "StopCodeAnnotation",
     "SubShape",
+    "SyncCommand",
+    "SyncFile",
+    "SyncHistory",
+    "SyncLocation",
+    "SyncMethod",
+    "SyncOperation",
+    "SyncProject",
     "SyncStatus",
     "TransformationType",
     "User",

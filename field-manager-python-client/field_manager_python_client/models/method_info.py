@@ -14,7 +14,7 @@ from ..models.sounding_class import SoundingClass
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.bedrock_info import BedrockInfo
+    from ..models.stop_code_annotation import StopCodeAnnotation
 
 
 T = TypeVar("T", bound="MethodInfo")
@@ -32,6 +32,7 @@ class MethodInfo:
             CONDUCTED=3,
             VOIDED=4,
             APPROVED=5,
+            REVIEW=6,
             )
         method_type (MethodTypeEnum): (
             CPT=1,
@@ -69,7 +70,7 @@ class MethodInfo:
         created_by (None | str | Unset):
         cone_reference (None | str | Unset):
         srs_type (None | SoundingClass | Unset):
-        bedrock_info (BedrockInfo | None | Unset):
+        stop_code_annotation (None | StopCodeAnnotation | Unset):
     """
 
     method_id: UUID
@@ -82,11 +83,11 @@ class MethodInfo:
     created_by: None | str | Unset = UNSET
     cone_reference: None | str | Unset = UNSET
     srs_type: None | SoundingClass | Unset = UNSET
-    bedrock_info: BedrockInfo | None | Unset = UNSET
+    stop_code_annotation: None | StopCodeAnnotation | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.bedrock_info import BedrockInfo
+        from ..models.stop_code_annotation import StopCodeAnnotation
 
         method_id = str(self.method_id)
 
@@ -132,13 +133,13 @@ class MethodInfo:
         else:
             srs_type = self.srs_type
 
-        bedrock_info: dict[str, Any] | None | Unset
-        if isinstance(self.bedrock_info, Unset):
-            bedrock_info = UNSET
-        elif isinstance(self.bedrock_info, BedrockInfo):
-            bedrock_info = self.bedrock_info.to_dict()
+        stop_code_annotation: dict[str, Any] | None | Unset
+        if isinstance(self.stop_code_annotation, Unset):
+            stop_code_annotation = UNSET
+        elif isinstance(self.stop_code_annotation, StopCodeAnnotation):
+            stop_code_annotation = self.stop_code_annotation.to_dict()
         else:
-            bedrock_info = self.bedrock_info
+            stop_code_annotation = self.stop_code_annotation
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -161,14 +162,14 @@ class MethodInfo:
             field_dict["cone_reference"] = cone_reference
         if srs_type is not UNSET:
             field_dict["srs_type"] = srs_type
-        if bedrock_info is not UNSET:
-            field_dict["bedrock_info"] = bedrock_info
+        if stop_code_annotation is not UNSET:
+            field_dict["stop_code_annotation"] = stop_code_annotation
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.bedrock_info import BedrockInfo
+        from ..models.stop_code_annotation import StopCodeAnnotation
 
         d = dict(src_dict)
         method_id = UUID(d.pop("method_id"))
@@ -242,7 +243,7 @@ class MethodInfo:
 
         srs_type = _parse_srs_type(d.pop("srs_type", UNSET))
 
-        def _parse_bedrock_info(data: object) -> BedrockInfo | None | Unset:
+        def _parse_stop_code_annotation(data: object) -> None | StopCodeAnnotation | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -250,14 +251,14 @@ class MethodInfo:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                bedrock_info_type_0 = BedrockInfo.from_dict(data)
+                stop_code_annotation_type_0 = StopCodeAnnotation.from_dict(data)
 
-                return bedrock_info_type_0
+                return stop_code_annotation_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BedrockInfo | None | Unset, data)
+            return cast(None | StopCodeAnnotation | Unset, data)
 
-        bedrock_info = _parse_bedrock_info(d.pop("bedrock_info", UNSET))
+        stop_code_annotation = _parse_stop_code_annotation(d.pop("stop_code_annotation", UNSET))
 
         method_info = cls(
             method_id=method_id,
@@ -270,7 +271,7 @@ class MethodInfo:
             created_by=created_by,
             cone_reference=cone_reference,
             srs_type=srs_type,
-            bedrock_info=bedrock_info,
+            stop_code_annotation=stop_code_annotation,
         )
 
         method_info.additional_properties = d

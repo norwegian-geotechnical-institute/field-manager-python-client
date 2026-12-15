@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     file_id: UUID,
@@ -61,7 +61,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     file_id: UUID,
@@ -78,7 +78,7 @@ def sync_detailed(
     deleted.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         file_id (UUID):
@@ -106,7 +106,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     file_id: UUID,
@@ -123,7 +123,7 @@ def sync(
     deleted.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         file_id (UUID):
@@ -146,7 +146,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     file_id: UUID,
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     deleted.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         file_id (UUID):
@@ -189,7 +189,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     method_id: UUID,
     file_id: UUID,
@@ -206,7 +206,7 @@ async def asyncio(
     deleted.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         method_id (UUID):
         file_id (UUID):

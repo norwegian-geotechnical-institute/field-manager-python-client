@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     format_: MethodPlotFormat,
     *,
@@ -82,7 +82,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     format_: MethodPlotFormat,
     *,
@@ -97,7 +97,7 @@ def sync_detailed(
     within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         format_ (MethodPlotFormat):
         cross_section (bool | Unset):  Default: False.
@@ -129,7 +129,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     format_: MethodPlotFormat,
     *,
@@ -144,7 +144,7 @@ def sync(
     within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         format_ (MethodPlotFormat):
         cross_section (bool | Unset):  Default: False.
@@ -171,7 +171,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     format_: MethodPlotFormat,
     *,
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         format_ (MethodPlotFormat):
         cross_section (bool | Unset):  Default: False.
@@ -216,7 +216,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     format_: MethodPlotFormat,
     *,
@@ -231,7 +231,7 @@ async def asyncio(
     within a given project.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         format_ (MethodPlotFormat):
         cross_section (bool | Unset):  Default: False.

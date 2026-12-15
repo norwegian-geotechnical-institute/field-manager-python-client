@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -15,7 +16,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     *,
     body: BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost,
 ) -> dict[str, Any]:
@@ -67,7 +68,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost,
@@ -77,7 +78,7 @@ def sync_detailed(
      Upload data file to organization. The file is not parsed, but only attached to the organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost):
 
     Raises:
@@ -101,7 +102,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost,
@@ -111,7 +112,7 @@ def sync(
      Upload data file to organization. The file is not parsed, but only attached to the organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost):
 
     Raises:
@@ -130,7 +131,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost,
@@ -140,7 +141,7 @@ async def asyncio_detailed(
      Upload data file to organization. The file is not parsed, but only attached to the organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost):
 
     Raises:
@@ -162,7 +163,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     *,
     client: AuthenticatedClient,
     body: BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost,
@@ -172,7 +173,7 @@ async def asyncio(
      Upload data file to organization. The file is not parsed, but only attached to the organization.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         body (BodyUploadFileToOrganizationOrganizationsOrganizationIdUploadPost):
 
     Raises:

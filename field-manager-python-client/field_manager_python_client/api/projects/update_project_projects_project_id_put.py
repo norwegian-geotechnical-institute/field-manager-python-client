@@ -1,19 +1,20 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...models.project import Project
+from ...models.project_info import ProjectInfo
 from ...models.project_update import ProjectUpdate
 from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: ProjectUpdate,
 ) -> dict[str, Any]:
@@ -36,9 +37,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | Project | None:
+) -> HTTPValidationError | ProjectInfo | None:
     if response.status_code == 200:
-        response_200 = Project.from_dict(response.json())
+        response_200 = ProjectInfo.from_dict(response.json())
 
         return response_200
 
@@ -55,7 +56,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | Project]:
+) -> Response[HTTPValidationError | ProjectInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,11 +66,11 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: ProjectUpdate,
-) -> Response[HTTPValidationError | Project]:
+) -> Response[HTTPValidationError | ProjectInfo]:
     """Update Project
 
      Update a project with passed project_in.
@@ -79,7 +80,7 @@ def sync_detailed(
     The location should not move on the map.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (ProjectUpdate):  Example: {'external_id': '2020193232', 'height_reference':
             'NN2000', 'name': 'Project Name', 'srid': 3857}.
 
@@ -88,7 +89,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | Project]
+        Response[HTTPValidationError | ProjectInfo]
     """
 
     kwargs = _get_kwargs(
@@ -104,11 +105,11 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: ProjectUpdate,
-) -> HTTPValidationError | Project | None:
+) -> HTTPValidationError | ProjectInfo | None:
     """Update Project
 
      Update a project with passed project_in.
@@ -118,7 +119,7 @@ def sync(
     The location should not move on the map.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (ProjectUpdate):  Example: {'external_id': '2020193232', 'height_reference':
             'NN2000', 'name': 'Project Name', 'srid': 3857}.
 
@@ -127,7 +128,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | Project
+        HTTPValidationError | ProjectInfo
     """
 
     return sync_detailed(
@@ -138,11 +139,11 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: ProjectUpdate,
-) -> Response[HTTPValidationError | Project]:
+) -> Response[HTTPValidationError | ProjectInfo]:
     """Update Project
 
      Update a project with passed project_in.
@@ -152,7 +153,7 @@ async def asyncio_detailed(
     The location should not move on the map.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (ProjectUpdate):  Example: {'external_id': '2020193232', 'height_reference':
             'NN2000', 'name': 'Project Name', 'srid': 3857}.
 
@@ -161,7 +162,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | Project]
+        Response[HTTPValidationError | ProjectInfo]
     """
 
     kwargs = _get_kwargs(
@@ -175,11 +176,11 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: ProjectUpdate,
-) -> HTTPValidationError | Project | None:
+) -> HTTPValidationError | ProjectInfo | None:
     """Update Project
 
      Update a project with passed project_in.
@@ -189,7 +190,7 @@ async def asyncio(
     The location should not move on the map.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (ProjectUpdate):  Example: {'external_id': '2020193232', 'height_reference':
             'NN2000', 'name': 'Project Name', 'srid': 3857}.
 
@@ -198,7 +199,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | Project
+        HTTPValidationError | ProjectInfo
     """
 
     return (

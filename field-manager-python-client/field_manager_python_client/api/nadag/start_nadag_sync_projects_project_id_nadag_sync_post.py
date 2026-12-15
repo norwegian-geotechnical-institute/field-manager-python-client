@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -12,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
@@ -56,7 +57,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | NadagSyncMessage]:
@@ -70,8 +71,10 @@ def sync_detailed(
     The calling user's username (email address) must have the same domain name as one of the
     project's organization email domains
 
+    The user must be an admin (project/organization/god)
+
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,7 +96,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | NadagSyncMessage | None:
@@ -107,8 +110,10 @@ def sync(
     The calling user's username (email address) must have the same domain name as one of the
     project's organization email domains
 
+    The user must be an admin (project/organization/god)
+
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,7 +130,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | NadagSyncMessage]:
@@ -139,8 +144,10 @@ async def asyncio_detailed(
     The calling user's username (email address) must have the same domain name as one of the
     project's organization email domains
 
+    The user must be an admin (project/organization/god)
+
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,7 +167,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | NadagSyncMessage | None:
@@ -174,8 +181,10 @@ async def asyncio(
     The calling user's username (email address) must have the same domain name as one of the
     project's organization email domains
 
+    The user must be an admin (project/organization/god)
+
     Args:
-        project_id (str):
+        project_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

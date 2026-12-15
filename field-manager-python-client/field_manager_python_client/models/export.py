@@ -24,8 +24,8 @@ class Export:
         file_ids (list[UUID] | Unset): Used when export_type is `ProjectFiles`
         method_status_ids (list[int] | Unset): Filter methods by status. Empty list means all statuses.
         method_type_ids (list[int] | Unset): Filter methods by type. Empty list means all types.
-        srid (int | None | Unset): Specify the output file coordinate system for KOF and SND export. If not specified,
-            the project coordinate system will be used.
+        srid (int | None | Unset): Specify the output file coordinate system for KOF, PXY and SND export. If not
+            specified, the project coordinate system will be used.
         method_conducted_from (datetime.datetime | None | Unset): Filter methods by conducted date from this time
         method_conducted_to (datetime.datetime | None | Unset): Filter methods by conducted date from (this time + 1
             day)

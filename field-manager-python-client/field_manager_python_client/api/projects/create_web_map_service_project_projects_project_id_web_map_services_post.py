@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -13,7 +14,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     *,
     body: WebMapServiceCreate,
 ) -> dict[str, Any]:
@@ -65,7 +66,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: WebMapServiceCreate,
@@ -75,7 +76,7 @@ def sync_detailed(
      Create a Web Map Service.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (WebMapServiceCreate):
 
     Raises:
@@ -99,7 +100,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: WebMapServiceCreate,
@@ -109,7 +110,7 @@ def sync(
      Create a Web Map Service.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (WebMapServiceCreate):
 
     Raises:
@@ -128,7 +129,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: WebMapServiceCreate,
@@ -138,7 +139,7 @@ async def asyncio_detailed(
      Create a Web Map Service.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (WebMapServiceCreate):
 
     Raises:
@@ -160,7 +161,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     *,
     client: AuthenticatedClient,
     body: WebMapServiceCreate,
@@ -170,7 +171,7 @@ async def asyncio(
      Create a Web Map Service.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         body (WebMapServiceCreate):
 
     Raises:

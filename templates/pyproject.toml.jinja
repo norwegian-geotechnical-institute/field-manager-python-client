@@ -10,7 +10,7 @@ description = "{{ package_description }}"
 authors = ["Jiyang Ye <jiyang.ye@ngi.no>"]
 maintainers = ["Jiyang Ye <jiyang.ye@ngi.no>", "Jostein Leira <jostein.leira@ngi.no>"]
 readme = "README.md"
-{% if pdm %}requires-python = ">=3.9,<4.0"{% endif %}
+{% if pdm %}requires-python = ">=3.11,<4.0"{% endif %}
 {% if poetry %}
 packages = [
     {include = "{{ package_name }}"},
@@ -33,12 +33,19 @@ distribution = true
 {% if poetry %}
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.11"
 httpx = ">=0.23.0,<0.29.0"
 attrs = ">=22.2.0"
 python-dateutil = "^2.8.0"
 python-keycloak = "^5.5.0"
 python-dotenv = "^1.0.1"
+
+[tool.poetry.group.examples]
+optional = true
+
+[tool.poetry.group.examples.dependencies]
+pandas = "^3.0.5"
+openpyxl = "^3.1.5"
 {% endif %}
 
 [build-system]

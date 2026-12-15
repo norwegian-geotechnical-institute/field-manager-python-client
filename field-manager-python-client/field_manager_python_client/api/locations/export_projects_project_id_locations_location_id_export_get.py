@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     export_type: MethodExportType,
@@ -71,7 +71,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -87,7 +87,7 @@ def sync_detailed(
     - **SND**: Download SND, PRV, GRV files for all methods in a location in a zip file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         export_type (MethodExportType):
         swap_x_y (bool | Unset):  Default: False.
@@ -115,7 +115,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -131,7 +131,7 @@ def sync(
     - **SND**: Download SND, PRV, GRV files for all methods in a location in a zip file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         export_type (MethodExportType):
         swap_x_y (bool | Unset):  Default: False.
@@ -154,7 +154,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -170,7 +170,7 @@ async def asyncio_detailed(
     - **SND**: Download SND, PRV, GRV files for all methods in a location in a zip file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         export_type (MethodExportType):
         swap_x_y (bool | Unset):  Default: False.
@@ -196,7 +196,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     location_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -212,7 +212,7 @@ async def asyncio(
     - **SND**: Download SND, PRV, GRV files for all methods in a location in a zip file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         location_id (UUID):
         export_type (MethodExportType):
         swap_x_y (bool | Unset):  Default: False.

@@ -16,7 +16,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     body: BodyUploadFileToShapeProjectsProjectIdShapesShapeIdFilePost,
@@ -70,7 +70,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -84,7 +84,7 @@ def sync_detailed(
     To associate it with a sub_shape, provide the feature_index of the sub_shape in the geojson file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (BodyUploadFileToShapeProjectsProjectIdShapesShapeIdFilePost):
 
@@ -110,7 +110,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -124,7 +124,7 @@ def sync(
     To associate it with a sub_shape, provide the feature_index of the sub_shape in the geojson file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (BodyUploadFileToShapeProjectsProjectIdShapesShapeIdFilePost):
 
@@ -145,7 +145,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     To associate it with a sub_shape, provide the feature_index of the sub_shape in the geojson file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (BodyUploadFileToShapeProjectsProjectIdShapesShapeIdFilePost):
 
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: UUID,
     shape_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -197,7 +197,7 @@ async def asyncio(
     To associate it with a sub_shape, provide the feature_index of the sub_shape in the geojson file.
 
     Args:
-        project_id (str):
+        project_id (UUID):
         shape_id (UUID):
         body (BodyUploadFileToShapeProjectsProjectIdShapesShapeIdFilePost):
 

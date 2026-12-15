@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..types import UNSET, Unset
+from ..types import UNSET, File, Unset
 
 T = TypeVar("T", bound="BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPost")
 
@@ -16,16 +17,16 @@ T = TypeVar("T", bound="BodyUploadFileProjectsProjectIdLocationsLocationIdMethod
 class BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPost:
     """
     Attributes:
-        file (str):
+        file (File):
         comment (None | str | Unset):  Default: ''.
     """
 
-    file: str
+    file: File
     comment: None | str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        file = self.file
+        file = self.file.to_tuple()
 
         comment: None | str | Unset
         if isinstance(self.comment, Unset):
@@ -48,7 +49,7 @@ class BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPos
     def to_multipart(self) -> types.RequestFiles:
         files: types.RequestFiles = []
 
-        files.append(("file", (None, str(self.file).encode(), "text/plain")))
+        files.append(("file", self.file.to_tuple()))
 
         if not isinstance(self.comment, Unset):
             if isinstance(self.comment, str):
@@ -64,7 +65,7 @@ class BodyUploadFileProjectsProjectIdLocationsLocationIdMethodsMethodIdUploadPos
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        file = d.pop("file")
+        file = File(payload=BytesIO(d.pop("file")))
 
         def _parse_comment(data: object) -> None | str | Unset:
             if data is None:

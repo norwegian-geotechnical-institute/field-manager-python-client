@@ -12,7 +12,7 @@ from ...types import UNSET, Response
 
 
 def _get_kwargs(
-    organization_id: str,
+    organization_id: UUID,
     project_id: UUID,
     *,
     target_organization_id: UUID,
@@ -67,7 +67,7 @@ def _build_response(
 
 
 def sync_detailed(
-    organization_id: str,
+    organization_id: UUID,
     project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -81,7 +81,7 @@ def sync_detailed(
     Return 200 OK if successful move.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         project_id (UUID):
         target_organization_id (UUID):
 
@@ -107,7 +107,7 @@ def sync_detailed(
 
 
 def sync(
-    organization_id: str,
+    organization_id: UUID,
     project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -121,7 +121,7 @@ def sync(
     Return 200 OK if successful move.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         project_id (UUID):
         target_organization_id (UUID):
 
@@ -142,7 +142,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    organization_id: str,
+    organization_id: UUID,
     project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -156,7 +156,7 @@ async def asyncio_detailed(
     Return 200 OK if successful move.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         project_id (UUID):
         target_organization_id (UUID):
 
@@ -180,7 +180,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    organization_id: str,
+    organization_id: UUID,
     project_id: UUID,
     *,
     client: AuthenticatedClient,
@@ -194,7 +194,7 @@ async def asyncio(
     Return 200 OK if successful move.
 
     Args:
-        organization_id (str):
+        organization_id (UUID):
         project_id (UUID):
         target_organization_id (UUID):
 

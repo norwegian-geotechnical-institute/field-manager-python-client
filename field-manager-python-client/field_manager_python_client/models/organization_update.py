@@ -21,6 +21,7 @@ class OrganizationUpdate:
     Attributes:
         external_id (None | str | Unset):
         name (None | str | Unset):
+        number (None | str | Unset):
         short_name (None | str | Unset):
         email_domains (None | str | Unset):
         authentication_alias (None | str | Unset):
@@ -32,10 +33,12 @@ class OrganizationUpdate:
         available_standard_ids (list[StandardType] | Unset):
         can_approve_method (list[ProjectRoleEnum] | None | Unset):
         can_revoke_method_approval (list[ProjectRoleEnum] | None | Unset):
+        sync_with_nadag (bool | None | Unset):
     """
 
     external_id: None | str | Unset = UNSET
     name: None | str | Unset = UNSET
+    number: None | str | Unset = UNSET
     short_name: None | str | Unset = UNSET
     email_domains: None | str | Unset = UNSET
     authentication_alias: None | str | Unset = UNSET
@@ -47,6 +50,7 @@ class OrganizationUpdate:
     available_standard_ids: list[StandardType] | Unset = UNSET
     can_approve_method: list[ProjectRoleEnum] | None | Unset = UNSET
     can_revoke_method_approval: list[ProjectRoleEnum] | None | Unset = UNSET
+    sync_with_nadag: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,6 +65,12 @@ class OrganizationUpdate:
             name = UNSET
         else:
             name = self.name
+
+        number: None | str | Unset
+        if isinstance(self.number, Unset):
+            number = UNSET
+        else:
+            number = self.number
 
         short_name: None | str | Unset
         if isinstance(self.short_name, Unset):
@@ -149,6 +159,12 @@ class OrganizationUpdate:
         else:
             can_revoke_method_approval = self.can_revoke_method_approval
 
+        sync_with_nadag: bool | None | Unset
+        if isinstance(self.sync_with_nadag, Unset):
+            sync_with_nadag = UNSET
+        else:
+            sync_with_nadag = self.sync_with_nadag
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -156,6 +172,8 @@ class OrganizationUpdate:
             field_dict["external_id"] = external_id
         if name is not UNSET:
             field_dict["name"] = name
+        if number is not UNSET:
+            field_dict["number"] = number
         if short_name is not UNSET:
             field_dict["short_name"] = short_name
         if email_domains is not UNSET:
@@ -178,6 +196,8 @@ class OrganizationUpdate:
             field_dict["can_approve_method"] = can_approve_method
         if can_revoke_method_approval is not UNSET:
             field_dict["can_revoke_method_approval"] = can_revoke_method_approval
+        if sync_with_nadag is not UNSET:
+            field_dict["sync_with_nadag"] = sync_with_nadag
 
         return field_dict
 
@@ -202,6 +222,15 @@ class OrganizationUpdate:
             return cast(None | str | Unset, data)
 
         name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        number = _parse_number(d.pop("number", UNSET))
 
         def _parse_short_name(data: object) -> None | str | Unset:
             if data is None:
@@ -362,9 +391,19 @@ class OrganizationUpdate:
 
         can_revoke_method_approval = _parse_can_revoke_method_approval(d.pop("can_revoke_method_approval", UNSET))
 
+        def _parse_sync_with_nadag(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        sync_with_nadag = _parse_sync_with_nadag(d.pop("sync_with_nadag", UNSET))
+
         organization_update = cls(
             external_id=external_id,
             name=name,
+            number=number,
             short_name=short_name,
             email_domains=email_domains,
             authentication_alias=authentication_alias,
@@ -376,6 +415,7 @@ class OrganizationUpdate:
             available_standard_ids=available_standard_ids,
             can_approve_method=can_approve_method,
             can_revoke_method_approval=can_revoke_method_approval,
+            sync_with_nadag=sync_with_nadag,
         )
 
         organization_update.additional_properties = d
